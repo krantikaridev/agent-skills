@@ -41,6 +41,9 @@ manifest.json    what was exported, from which commit, on which date
 - `mentor-digest` — a work-profile agent writes an abstract daily digest for the
   person's mentor or chief-of-staff agent through a shared folder. Paths and
   recipient names are configured locally.
+- `cross-profile-channel` — two agents in different OS profiles or harnesses
+  coordinate through one shared folder: append-only numbered messages, a STOP
+  file, and setup steps for a new profile.
 
 ## Quickstart (5 minutes)
 
