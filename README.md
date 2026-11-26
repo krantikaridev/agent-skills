@@ -38,12 +38,18 @@ manifest.json    what was exported, from which commit, on which date
   fail-closed inputs, evidence line, one hermetic test per verdict.
 - `verify-interview-ready` — pass/fail readiness gate before an interview.
 - `verify-showcase` — pass/fail: does the profile show real shipped work?
-- `mentor-digest` — a work-profile agent writes an abstract daily digest for the
-  person's mentor or chief-of-staff agent through a shared folder. Paths and
-  recipient names are configured locally.
-- `cross-profile-channel` — two agents in different OS profiles or harnesses
-  coordinate through one shared folder: append-only numbered messages, a STOP
-  file, and setup steps for a new profile.
+- `mac-profile-agent-chat` — agents on different macOS user profiles of one Mac
+  talk through a shared folder: append-only numbered messages (including
+  QUESTION and ANSWER), a STOP file, and setup steps for a new profile.
+- `mac-profile-agent-bridge` — a two-way knowledge bridge between a home agent
+  (persona / second brain, for example a private data repo over MCP) and a
+  work-profile agent: abstract daily digests, onboarding packs, questions
+  about past work, and fast setup of a new client-profile agent.
+
+**More to share (planned):** `mac-voice-memo-intake` (use the Mac's own transcript,
+never the raw audio, and run root-cause analysis on permission blocks) and
+`mac-voice-to-agent` (dictate to Claude Code or any terminal agent with local
+Whisper, so a new Mac profile agent is useful out of the box).
 
 ## Quickstart (5 minutes)
 
@@ -59,8 +65,9 @@ cd agent-skills
 Claude Code (user-level install of one skill):
 
 ```bash
-mkdir -p ~/.claude/skills/mentor-digest
-cp skills/mentor-digest/SKILL.md ~/.claude/skills/mentor-digest/SKILL.md
+mkdir -p ~/.claude/skills/mac-profile-agent-bridge
+cp skills/mac-profile-agent-bridge/SKILL.md ~/.claude/skills/mac-profile-agent-bridge/SKILL.md
+# Likewise for mac-profile-agent-chat, or any other skills/<name>/SKILL.md
 ```
 
 Other agents typically load `skills/<name>/SKILL.md` from a project or user skills directory. Keep local paths and recipient names in your own config or a local copy; this repo stays generic.
