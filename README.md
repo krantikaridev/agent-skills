@@ -38,6 +38,9 @@ manifest.json    what was exported, from which commit, on which date
   fail-closed inputs, evidence line, one hermetic test per verdict.
 - `verify-interview-ready` — pass/fail readiness gate before an interview.
 - `verify-showcase` — pass/fail: does the profile show real shipped work?
+- `mentor-digest` — a work-profile agent writes an abstract daily digest for the
+  person's mentor or chief-of-staff agent through a shared folder. Paths and
+  recipient names are configured locally.
 
 ## Quickstart (5 minutes)
 
@@ -49,6 +52,15 @@ cd agent-skills
 #   project's skills dir, and paste agent-patterns/rules-ledger.md into AGENTS.md
 #   rulesync users: npx rulesync install  (see SETUP.md for the declarative form)
 ```
+
+Claude Code (user-level install of one skill):
+
+```bash
+mkdir -p ~/.claude/skills/mentor-digest
+cp skills/mentor-digest/SKILL.md ~/.claude/skills/mentor-digest/SKILL.md
+```
+
+Other agents typically load `skills/<name>/SKILL.md` from a project or user skills directory. Keep local paths and recipient names in your own config or a local copy; this repo stays generic.
 
 Then run the three checks in `SETUP.md` § "Test it" — if the agent can load a
 skill, recite an applied rule, and finish a task with a receipt, the layer is up.
@@ -64,6 +76,16 @@ scrubbed and packaged so any environment can pick them up in about a day.
 
 ## Contributing
 
-Skills must stay generic (no person, account, or machine-specific path —
-configuration comes from your own local file) and must ship with a way to
-verify them. Open an issue first for new-skill proposals.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist. In short:
+
+- Each skill lives in `skills/<name>/SKILL.md` (agentskills.io format, with
+  `name` and `description` front matter).
+- Skills must stay generic: no client, company, or proprietary details, and no
+  person, account, or machine-specific path — configuration belongs in your
+  own local file.
+- New skills and changes go in via a pull request from a branch. Do not push
+  straight to `main`.
+- A maintainer on the `krantikaridev` account reviews and merges.
+
+Open an issue first for new-skill proposals. Skills should also ship with a
+way to verify them.
