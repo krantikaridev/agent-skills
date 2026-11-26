@@ -14,7 +14,7 @@ They talk through the shared-folder chat in the `mac-profile-agent-chat` skill. 
 
 The point of the bridge is to keep the persona and second brain up to date, to bring a new or returning work agent up to speed without waiting, and to let either agent ask the other for an authoritative answer instead of interrupting the person.
 
-The home side can be a fleet of agents that share the persona and second brain; any of them may read a digest or answer a QUESTION, not only one designated home agent. The daily digest may also include an abstract Capability section for the person's professional profile: kinds of problems solved, skills and tools used, and outcomes in generic terms, still with no client names or confidential detail.
+The home side exposes one intake agent, which may be a cheap local process. That agent answers a QUESTION or handles a digest itself, or coordinates with other home agents behind the scenes; the work profile never addresses several agents. The daily digest may also include an abstract Capability section for the person's professional profile: kinds of problems solved, skills and tools used, and outcomes in generic terms, still with no client names or confidential detail.
 
 ## (a) Work agent → home: abstract daily digest
 
