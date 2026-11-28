@@ -1,43 +1,38 @@
 ---
 name: verify-open-source
-description: "Pass/fail check that a public repository is a credible v0.1 someone can clone and run. Use before naming a repo on an open-source form, listing it as a project, or announcing it."
+description: "Pass/fail check that a public repository is a credible v0.1 someone can clone and run. Use before naming a repository on a form, listing it as a project, or announcing it."
 ---
 
-# Verify Open Source
+# Verify open source
 
-A pass means a stranger can clone the repo, run the quickstart, and understand what it
-does in three lines. Run it on every public repo before naming one anywhere. A repo
-that fails is a to-do, not a showcase.
+A pass means a stranger can clone the repository, run the quickstart, and understand what it does from three lines. A repository that fails is a to-do, not a showcase.
 
-Every check fails closed: a missing file, an unreadable repo or a private repo is a
-FAIL with a clear message — never a silent pass.
+Every check fails closed: a missing file, an unreadable or private repository is FAIL or BLOCKED, never a silent pass (see the verify-pattern skill).
 
-## What a pass needs
+## Check 1: the files exist
 
-1. A LICENSE file.
-2. A README that says what it does in 3 lines, with a quickstart that actually runs.
-3. At least 1 test that passes.
-4. A tagged release.
-5. No secrets or personal data (transcripts, CSVs of jobs, emails, health data).
-6. An issues-welcome or good-first-issue item.
-7. A link back from the owner's profile README (`<profile-repo>`).
+`gh api repos/<owner>/<repo>/contents --jq '.[].name'` lists a `LICENSE` and a `README.md`.
 
-## Config
+## Check 2: the README explains and the quickstart runs
 
-`<owner>` and `<profile-repo>` come from `$DATA_REPO/skills/config.md`. This file stays
-generic so it can be published as-is.
+The first three lines of the README say what it does. In a fresh clone in a temporary folder, the quickstart commands run without errors.
 
-## Check
+## Check 3: at least one test passes
 
-```bash
-python3 scripts/check_oss_repo.py <owner>/<repo>
-```
+The repository's test command runs and passes in the fresh clone, or CI on the default branch is green (`gh run list --branch main --limit 1`).
 
-**Pass:** exit 0 and every required item is present.
+## Check 4: a tagged release
 
-**Fail:** any required item missing, or the repo cannot be read.
+`gh release list --repo <owner>/<repo> --limit 1` returns a release.
+
+## Check 5: nothing private
+
+No secrets or personal data: search the tree for email addresses, home paths, tokens and the owner's private word list. (This repository's `scripts/check.py --path <clone>` does that.)
+
+## Check 6: a way in for contributors
+
+A contributing guide, or at least one open issue labelled for newcomers.
 
 ## Overall
 
-Run it on every public repo before naming one on a form or in a post. The closest repo
-to a pass is the one that goes on the form; the rest get an issue.
+All checks pass, or the repository is not ready to name. The closest one to a pass is the one that goes on the form; the rest get an issue.
