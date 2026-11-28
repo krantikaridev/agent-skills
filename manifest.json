@@ -8,6 +8,7 @@
     "mac-profile-agent-chat",
     "parallel-agent-brief",
     "provisional-decision",
+    "reduce-codebase-entropy",
     "stay-in-free-tier-storage-manager",
     "test-data-provenance",
     "two-reader-writing",
@@ -36,7 +37,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f22ac910576fdbadc6c8508a2010794045fa1b6a5f0bacd033c7d1176d053a94"
+      "sha256": "6acaa928d6cefe0b66b55f3fe3dd5d5581674a70816f75abf64b675fec2bfe2b"
     },
     {
       "path": "SETUP.md",
@@ -48,7 +49,11 @@
     },
     {
       "path": "agent-patterns/agent-team.md",
-      "sha256": "d129e72710001a2052d8d8181dd4958c96cee8881275d0d4797793d7a47a01ef"
+      "sha256": "959b3c6f67bd2ca1f56ca0a0695d88acbcee4ccf8b3c71ca6e70d5920cf6a556"
+    },
+    {
+      "path": "agent-patterns/hooks.md",
+      "sha256": "c21cc43aa7b09daf79774ba7d4c9e1274b583cdec1dbd1c93091acefe459a5e8"
     },
     {
       "path": "agent-patterns/open-loops.md",
@@ -60,7 +65,7 @@
     },
     {
       "path": "agent-patterns/rules-ledger.md",
-      "sha256": "589eb084fc1b45c478469c2065fac4bd5c81e1d31fc35a3bca2bcff00c65958e"
+      "sha256": "9f99c3721a445c4863bff11969942b92d95ca1ab0c3acd45a10790bbb770d1b0"
     },
     {
       "path": "agents/domain-advisor.md",
@@ -129,6 +134,10 @@
     {
       "path": "skills/provisional-decision/SKILL.md",
       "sha256": "d4c0831d590db278cd191f40fc400f5bca7838b9002c01931b1225e7728f6701"
+    },
+    {
+      "path": "skills/reduce-codebase-entropy/SKILL.md",
+      "sha256": "6b4be20b1f59baa62fac8e78831682bd9f60e18b9945b579acd150de6f23b32e"
     },
     {
       "path": "skills/stay-in-free-tier-storage-manager/SKILL.md",

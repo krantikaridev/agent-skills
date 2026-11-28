@@ -20,6 +20,8 @@ One orchestrating session, a few role agents, sometimes a second harness. These 
 - **Docs in the same change.** Each story updates the docs it affects. Bulk documentation audits arrive late and miss things.
 - **No copied literals.** User-facing messages live in one module; repeated test set-up becomes a helper. (Review comments otherwise repeat on every pull request.)
 - **Only checks that ran** appear in a report, with the command and result.
+- **Delete in the same change.** A new standard way counts only when every old caller is moved and the old code is gone. Two ways of doing one thing is worse than either.
+- **Enforce what was agreed.** When review settles a rule (one module for messages, one place for an address), add a check that fails when it is broken: a type checker, a lint rule, a structural test, or a hook (see `agent-patterns/hooks.md`).
 
 ## Shared machine
 

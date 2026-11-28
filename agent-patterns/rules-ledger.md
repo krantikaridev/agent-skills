@@ -34,7 +34,8 @@ machine-checkable "Check:" is a preference, not a rule.
 Hard blocks > rules > skills > ask the human. State the precedence line at the
 top of the generated files so an agent resolving a conflict does not guess.
 Non-negotiables (budget caps, send-stops, deny-lists) live in **code** — guard
-scripts and tests — never only in prompt text.
+scripts and tests — never only in prompt text. See `agent-patterns/hooks.md` for
+which rules to move into hooks and how.
 
 ## Discovery rule
 
