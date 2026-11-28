@@ -16,7 +16,7 @@ One orchestrating session, a few role agents, sometimes a second harness. These 
 
 ## Done means
 
-- **Seen, not just tested.** A screen change is done when someone looked at it through the real launch path, not when unit tests pass. (Layout bugs passed every unit test.) A browser regression suite turns each found bug into a test.
+- **Seen, not just tested.** A screen change is done when someone looked at it through the real launch path, not when unit tests pass. (Layout bugs passed every unit test.) A browser regression suite turns each found bug into a test. Procedure: the ux-review skill.
 - **Docs in the same change.** Each story updates the docs it affects. Bulk documentation audits arrive late and miss things.
 - **No copied literals.** User-facing messages live in one module; repeated test set-up becomes a helper. (Review comments otherwise repeat on every pull request.)
 - **Only checks that ran** appear in a report, with the command and result.
