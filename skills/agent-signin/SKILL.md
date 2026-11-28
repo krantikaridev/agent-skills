@@ -43,44 +43,21 @@ Pick one site your agent needs. Walk the ladder: agent account → separate prof
 
 ## Config
 
-The account, browser profile, mailbox and vault names this fleet uses are not in this
-file: they come from `$DATA_REPO/skills/config.md` (`<mail-account>`,
-`<browser-profile>`, `<human-browser>`, `<vault>`). The procedure above is generic and
-can be published as-is; the config is personal and is not.
+The account, browser profile, mailbox and vault names are not in this file. Keep them in your own local config as `<mail-account>`, `<browser-profile>`, `<human-browser>` and `<vault>`.
 
 ## Two checks before any emailed step
 
-Both end in one line, `OK ...` or `BLOCKED <reason>: <next step>`, so a stop is clean and
-the next agent knows exactly what is needed.
+Both end in one line, `OK ...` or `BLOCKED <reason>: <next step>`, so a stop is clean and the next agent knows what is needed.
 
-1. **Session-health probe before each read.** A mailbox or portal session can sign out
-   silently. Before every read, run the session's own read-only check and stop on a fail:
-   `python3 scripts/signin_gate.py probe --name mailbox -- <check command>`.
-   Exit 0 = read; exit 2 = `BLOCKED mailbox-signed-out` (or `-probe-missing`,
-   `-probe-timeout`): do not read, do not retry, report the line. A human re-signs the
-   session once; nobody types a password for the agent.
-2. **Request and watch inside the link lifetime.** A reset link expires (often 1-2 hours).
-   Record the request time, read only mail received after it, and gate the link before use:
-   `python3 scripts/signin_gate.py window --requested-at <ISO> --lifetime-min <n>
-   [--received-at <ISO>] [--margin-min 10]`. `BLOCKED reset-link-expired`,
-   `-too-late` or `-stale` means request a fresh link and read it at once; never reuse an
-   older link. If the reader is a different agent, the handoff carries the request time.
-   When you request the link yourself, do not wait by hand: the same agent runs
-   `python3 scripts/signin_gate.py wait --site <site> --requested-at <ISO> --lifetime-min <n>`
-   right after the click — it refuses up front when the mailbox session is dead, polls
-   until the mail lands, and writes the link to a local file outside any repo (#1316:
-   six links died unread because nothing consumed them inside their lifetime).
+1. **Session-health probe before each read.** A mailbox or portal session can sign out silently. Before every read, run the session's own read-only check (for example, list one message header). If it fails, report `BLOCKED mailbox-signed-out`: do not read, do not retry. A human re-signs the session once; nobody types a password for the agent.
+2. **Request and watch inside the link lifetime.** A reset link expires, often in one to two hours. Record the request time, read only mail received after it, and use the link only if it is still inside its lifetime minus a ten-minute margin. Otherwise report `BLOCKED reset-link-expired` and request a fresh link; never reuse an older one. The agent that requests the link watches for it itself; a handoff to another agent carries the request time. (Links that sat unread in a queue all expired.)
 
-Anything the probe or window prints is one line with code-like digit runs redacted; codes
-and links are never written to a log, a ticket or a repo.
+Codes and links are never written to a log, a ticket or a repository.
 
 ## What this does not cover
 
 - **Delegated reads across accounts.** Reading another account's saved items needs that account's explicit delegation (an invite accepted by the owner). The ladder assumes the agent account owns what it reads. Gap: a delegation-check step.
 - **No-SSO sites at volume.** Sites with no SSO path need one vault entry each, created by a human. At volume this becomes a queue of human writes. Gap: a bulk-request format for the human.
-
-- **Expiry race on reset links.** A reset link expires (often 1-2 hours) and can die while queued for relay. Gap: a request-and-watch loop - request one link, read only mail received after the request time, gate the link inside its lifetime, expire loudly if missed.
-- **Silent session decay.** A mailbox or profile can sign out with no early signal; the next read fails cold. Gap: a session-health probe before every read.
 
 Each gap is a candidate check in the next version; until it is written down, an agent
 that hits it stops and reports it rather than improvising.

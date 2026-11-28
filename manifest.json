@@ -1,17 +1,54 @@
 {
-  "export_date": "2026-10-28",
+  "skills": [
+    "agent-ready-repo",
+    "agent-signin",
+    "epic",
+    "in-your-own-words",
+    "mac-profile-agent-bridge",
+    "mac-profile-agent-chat",
+    "parallel-agent-brief",
+    "provisional-decision",
+    "stay-in-free-tier-storage-manager",
+    "test-data-provenance",
+    "two-reader-writing",
+    "verify-open-source",
+    "verify-pattern"
+  ],
+  "agents": [
+    "domain-advisor",
+    "feature-builder",
+    "heldout-author",
+    "research-scout",
+    "story-worker"
+  ],
   "files": [
     {
-      "path": "LICENSE",
-      "sha256": "18ed696178c0fc4996e9ca818e08d5d307e2b5d48caede70373a5ab05a44b64d"
+      "path": ".github/workflows/check.yml",
+      "sha256": "ac64195bf48835a3074698592c77ee1d6fa8ff3c6eddd31a4fb58f999b85e7e9"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "35bb4545826cd7abac6cacabc42ad486236641708227883f56ac18b7665d7514"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "5bcd96fad94d44146c35ef55f756c601508ae9f011377206f0b3471c46227f21"
     },
     {
       "path": "README.md",
-      "sha256": "ba73aa1e19ccc2b59377a0e19b0ded347ff2afd6d77ac46b9b4c373e1c73d55f"
+      "sha256": "f22ac910576fdbadc6c8508a2010794045fa1b6a5f0bacd033c7d1176d053a94"
     },
     {
       "path": "SETUP.md",
-      "sha256": "1312c7634fc920d28790b997ba192ddb344e203a91d1f5cca244f7847430f9af"
+      "sha256": "7587fca4a0298ea1e0bc55fd343d3604eaf58179d9ea21c2e2f60c5dfc967b82"
+    },
+    {
+      "path": "VISION.md",
+      "sha256": "e3fa2238ce7f7c437767b9302a1226d14901c3802aa6436a0768072e945fd646"
+    },
+    {
+      "path": "agent-patterns/agent-team.md",
+      "sha256": "d129e72710001a2052d8d8181dd4958c96cee8881275d0d4797793d7a47a01ef"
     },
     {
       "path": "agent-patterns/open-loops.md",
@@ -26,48 +63,100 @@
       "sha256": "589eb084fc1b45c478469c2065fac4bd5c81e1d31fc35a3bca2bcff00c65958e"
     },
     {
+      "path": "agents/domain-advisor.md",
+      "sha256": "c2404b1c4623276170cdf326a9c1a449e8deb2eae692e2904994ddeeaf8b3c84"
+    },
+    {
+      "path": "agents/feature-builder.md",
+      "sha256": "72c5de4ad271c77441ac562f2e401083b84c6b7f80a05566d13ebecd71505f83"
+    },
+    {
+      "path": "agents/heldout-author.md",
+      "sha256": "6b1c7fc9f4a128f74bd7ebe321556938fd730eb6e1cacec89b1b0a0946201c51"
+    },
+    {
+      "path": "agents/research-scout.md",
+      "sha256": "1eecba66d89ceda5edeea6070cbec095836554b43842b55f984dcc7f2a0a1cdc"
+    },
+    {
+      "path": "agents/story-worker.md",
+      "sha256": "74e295fb0551289f5b3f67d81e2a5f4282ff42e7ecb9cea16139405cc36e4628"
+    },
+    {
+      "path": "scripts/check.py",
+      "sha256": "66f579580d3a58748a153d06d5a49320108428ae1706676855d95f2f9701c2b4"
+    },
+    {
+      "path": "skills/agent-ready-repo/SKILL.md",
+      "sha256": "f331fc8c903b4a0c13c864cb7a3bbe8c2289052865f233366f72867cda583702"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/AGENTS.md",
+      "sha256": "1c428400ceb888b0c94b40a442335fafb955bfb47b2d3b5d925199f9a392145c"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/AGENT_HARNESS.md",
+      "sha256": "51fc424e24d7a446ccf9e006c648666008a7fb26d6fc3491a640a8b8404eeecd"
+    },
+    {
       "path": "skills/agent-signin/SKILL.md",
-      "sha256": "5a5b14792e7d37c06cc93bb5d9a8002bf1bbe9de1d7ae02957c960cb73a86f9a"
+      "sha256": "7ebe89a55b8c19a3bbdb845f2fba9f2d1e7e7804ce1f1c99e9bb5b534adabed3"
     },
     {
       "path": "skills/agent-signin/examples/linkedin-signin.md",
       "sha256": "767dacca23467866cdaeb82d13c3394f96c400954e0dcd33f9709a58e1fb2557"
     },
     {
+      "path": "skills/epic/SKILL.md",
+      "sha256": "119a63d5824a00135a31e60f74b68da619e06cbf449b9b7a299e49373a6ec2fa"
+    },
+    {
       "path": "skills/in-your-own-words/SKILL.md",
       "sha256": "f0af5956ee0eca8178f2c27698545dba7fcd7398b2eccf0fadd0b5ae746059da"
     },
     {
-      "path": "skills/stay-in-free-tier-storage-manager/SKILL.md",
-      "sha256": "b482364c55df24c1e533da4fa6353822c16c4f39b753cadaaeb698e85f984fd6"
+      "path": "skills/mac-profile-agent-bridge/SKILL.md",
+      "sha256": "bb992d787339568e23f13c7f5343f7ee78a07120d74175089b88e602f090860e"
     },
     {
-      "path": "skills/verify-interview-ready/SKILL.md",
-      "sha256": "51ca40167286d22ffcd2c258a50c8f08781bcf53ec6128508d68d6a29ec71078"
+      "path": "skills/mac-profile-agent-chat/SKILL.md",
+      "sha256": "f5d030499b7111cbe3792e1f9950042cb65584649a57fbe7fdc713bc66df8c33"
+    },
+    {
+      "path": "skills/parallel-agent-brief/SKILL.md",
+      "sha256": "293381c49afaed5930dace2ecacfdfeda580b9ae7fdd7e2656e9812723cb7a6a"
+    },
+    {
+      "path": "skills/provisional-decision/SKILL.md",
+      "sha256": "d4c0831d590db278cd191f40fc400f5bca7838b9002c01931b1225e7728f6701"
+    },
+    {
+      "path": "skills/stay-in-free-tier-storage-manager/SKILL.md",
+      "sha256": "931d6b6916acc7e647f38d18a348c2fbdec1f0721432cf5beb30dc45f44d1ce9"
+    },
+    {
+      "path": "skills/test-data-provenance/SKILL.md",
+      "sha256": "01d915c10ea004c434736b6e3632e8814cab756f18ebf3045dd41f3e633932f1"
+    },
+    {
+      "path": "skills/two-reader-writing/SKILL.md",
+      "sha256": "7f79cb468f270f505a61c7fbd8408e7c30ae8724d5445f0bcd3e93fc04351ab9"
     },
     {
       "path": "skills/verify-open-source/SKILL.md",
-      "sha256": "b985033961017a95c750e70888b90d8f0e5f3a74e7eb9a1b11fe075f0e8ba9c2"
+      "sha256": "717c18ddd5c2f5f23d2a40a5ab100c443ca8cef30f9f4c04092924e15d01153b"
     },
     {
       "path": "skills/verify-pattern/SKILL.md",
       "sha256": "b521e3183b418f2aea16cdf9aafbdb320b0dc6faf05fabecdc0debe665b73aaa"
     },
     {
-      "path": "skills/verify-showcase/SKILL.md",
-      "sha256": "f0289cd7a0c80c783278d57d7fbe7e9a61a40565e4f74c1a6bf28d5b71eb6c9e"
+      "path": "tests/test_check.py",
+      "sha256": "9f5c0d0ea254c6c7693e3a2658b525f8bab67dc1533282d0dc73bef449e72fff"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "18ed696178c0fc4996e9ca818e08d5d307e2b5d48caede70373a5ab05a44b64d"
     }
-  ],
-  "publication_date": "2026-10-28",
-  "skills": [
-    "agent-signin",
-    "in-your-own-words",
-    "stay-in-free-tier-storage-manager",
-    "verify-interview-ready",
-    "verify-open-source",
-    "verify-pattern",
-    "verify-showcase"
-  ],
-  "source_commit": "8a352f4c2fcba90bb5ee1fe395863f9a14601d15",
-  "source_repo": "krantikaridev/self"
+  ]
 }

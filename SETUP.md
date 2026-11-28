@@ -1,91 +1,52 @@
-# SETUP — stand this layer up on any agent environment in about a day
+# Setup
 
-One sentence: copy the skills and rules shapes into the harness you are allowed
-to use, run three checks, and you have a working agent setup with the same
-disciplines our daily fleet runs on.
+Load these skills, agents and patterns into a harness, or into a fleet of agents, and prove they took.
 
-Time budget: ~1 day including adaptation. Steps 1–3 are under an hour; the rest
-is adapting the rules ledger to your own team and testing.
-
-## 0. Prerequisites
-
-- Git, and any AI coding agent that reads one of: `AGENTS.md`,
-  `.cursor/rules/`, `.claude/` (with a `skills/` dir), `.clinerules/`,
-  `opencode` config, or the agentskills.io skill format.
-- Node.js (only if you want rulesync to generate per-harness files; optional).
-- No accounts, no services, no spend. Everything here is local files.
-
-## 1. Fetch the layer (5 min)
+## 1. Fetch
 
 ```bash
 git clone https://github.com/krantikaridev/agent-skills.git
-cd agent-skills
+python3 agent-skills/scripts/check.py    # PASS
 ```
 
-Or pull just the skills into an existing project with rulesync:
+Needs Git and Python 3.9 or later. No accounts, services or spend.
 
-```bash
-npx rulesync fetch krantikaridev/agent-skills   # files into .rulesync/
-npx rulesync install                             # declarative rules+skills
-```
+## 2. Load
 
-## 2. Load it into your harness (15–30 min)
+| Harness | Skills | Role agents | Rules |
+|---|---|---|---|
+| Claude Code | `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/` (user) | `.claude/agents/<name>.md`; `model:` small=haiku, medium=sonnet, large=opus | `CLAUDE.md` importing `AGENTS.md` |
+| Cursor | project skills folder, or `.cursor/rules/` | custom modes with the role prompt | `AGENTS.md` or `.cursor/rules/*.mdc` |
+| Cline | skill folders | modes with the role prompt | `.clinerules/` |
+| opencode | skills via config | agents via config | `AGENTS.md` |
+| Anything else | point it at `skills/` in its rules file: "before a non-trivial task, check whether a skill in `<path>/skills/` matches and load it" | run the role prompt inline | `AGENTS.md` |
 
-Pick your row. "Skills" = the `skills/` directories; "Rules" = paste or
-generate the text from `agent-patterns/rules-ledger.md` into the rules file.
+For a new repository, start with the `agent-ready-repo` skill: it sets up `AGENTS.md`, the vision, planning in the tracker and the harness guide, using the templates in `skills/agent-ready-repo/templates/`.
 
-| Harness | Skills load from | Rules load from |
-| --- | --- | --- |
-| Cursor | `.cursor/rules/` or project `skills/` (recent versions) | `.cursor/rules/*.mdc` or `AGENTS.md` |
-| Claude Code | `.claude/skills/` | `CLAUDE.md` or `AGENTS.md` |
-| Cline | workspace rules + skill folders | `.clinerules/*.md` |
-| opencode | `skills/` via config | `opencode.jsonc` instructions / `AGENTS.md` |
-| Any agent reading AGENTS.md | link or copy `skills/`, name the folder in `AGENTS.md` | `AGENTS.md` itself |
-| rulesync-managed repo | `.rulesync/skills/` symlinks | `.rulesync/rules/*.md`, `npx rulesync generate` |
+## 3. Import into an agent fleet
 
-Manual fallback that works everywhere: keep this folder next to the project and
-tell the agent, in its rules file, "load skills from `<path>/skills/`; before a
-non-trivial task, check whether one matches."
+A fleet manager (one agent that sets up others) can import the whole layer:
 
-## 3. Test it (30 min) — the three checks
+1. Read `manifest.json` for the list of skills and agents and their hashes.
+2. Copy each `skills/<name>/` folder and each `agents/<name>.md` into the target harness's folders, mapping model tiers.
+3. Add the discovery rule from `agent-patterns/rules-ledger.md` to each agent's rules, so skills are looked up, not hoped for.
+4. Add the rules from `agent-patterns/agent-team.md` that apply to that fleet's machine and budget.
+5. Re-import by comparing hashes in `manifest.json`; a changed hash is a changed skill to review before copying.
 
-1. **Skill load:** ask the agent to use the `verify-pattern` skill to write a
-   check that proves this repo was cloned correctly (expected: PASS/FAIL/BLOCKED
-   shape, exit codes 0/1/2, an evidence line). It must name the skill it loaded.
-2. **Rule reach:** put one rule line from `agent-patterns/rules-ledger.md` into
-   your harness's rules file (e.g. the receipt rule), ask the agent to do any
-   small task, and confirm the output ends with the receipt fields.
-3. **Generic guard:** run any skill against your own account/site placeholders —
-   nothing in `skills/` should reference our machine, so if a step says "ask a
-   human for X", X must be a `<placeholder>`, not a name.
+Keep machine- and person-specific values (paths, account names, recipients) in the fleet's own local config, never in copied files.
 
-If all three pass, the layer is up. Anything else is preference tuning.
+## 4. Test it
 
-## 4. Adapt the rules ledger to your team (2–4 h, the real work)
+1. **Skill load:** ask the agent to use `verify-pattern` to write a check that this folder was cloned correctly. It must name the skill and produce PASS, FAIL or BLOCKED with an evidence line.
+2. **Rule reach:** put one rule from `agent-patterns/rules-ledger.md` (the receipt rule) in the harness's rules file, ask for a small task, and confirm the output ends with the receipt fields.
+3. **Role agent:** ask the `story-worker` to do a one-file change it is not allowed to finish (it needs a second file). It must stop and report, not improvise.
 
-- Copy `agent-patterns/rules-ledger.md` and start empty: rules you add come from
-  real mistakes, one line each — `id (date, why): rule. Check: how to verify.`
-- Wire the ledger to the harness files with one generate step (rulesync, or a
-  20-line script) so there is exactly one place to edit.
-- Add the two mechanical guards that make rules stick: every task prompt starts
-  with the rendered rules, and every run ends with a receipt a linter can read.
-  See `agent-patterns/receipts-and-preflight.md`.
+## 5. Keep it current
 
-## 5. Daily operation
-
-- Run `agent-patterns/open-loops.md`'s ledger once a day or per PR: promises
-  have an owner and a date; closing needs evidence.
-- When a task has been done three times, write its canonical script and make the
-  agent use it (the preflight pattern).
-- Re-sync with upstream occasionally: `git pull` here, `--check` on the source
-  repo's exporter keeps the public layer honest; you will see drift as a diff.
+`git pull`, then `python3 scripts/check.py`. Review changed hashes in `manifest.json` before re-copying into a harness.
 
 ## Troubleshooting
 
-- **Agent ignores skills:** the rules file must explicitly say to query skills
-  before acting (see `rules-ledger.md`'s discovery rule) — discovery is a rule,
-  not a hope.
-- **Harness has no skills support:** use the manual fallback (§2) and one rule
-  line pointing at the folder; agentskills.io format is plain Markdown.
-- **Something looks personal or fleet-specific:** open an issue; that is a bug
-  in our export, not a feature.
+- **The agent ignores skills:** the rules file must say to look skills up before acting (the discovery rule).
+- **No skills support:** load the `SKILL.md` body as a prompt; it is plain Markdown.
+- **Something looks private:** open an issue; it is a bug.

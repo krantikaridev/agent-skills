@@ -8,8 +8,9 @@ a skill. Changes land only through a pull request; a maintainer on the
 
 1. Fork or use a collaborator clone, and work on a branch. Do not push
    straight to `main`.
-2. Put each skill in `skills/<name>/SKILL.md`, with YAML front matter that
-   includes `name` and `description`.
+2. Put each skill in `skills/<name>/SKILL.md` and each role agent in
+   `agents/<name>.md`, with YAML front matter that includes `name` and
+   `description`. Read VISION.md for what is accepted.
 3. Open a pull request against `main`. The `krantikaridev` maintainer reviews
    and merges.
 
@@ -31,6 +32,10 @@ Before you open a pull request, confirm all of the following:
       the agent should load this skill.
 - [ ] **Steps.** The body has a clear sequence the agent can follow, including
       what to write, where to write it, and what never to include.
+- [ ] **Earned.** It came from real work, and it says how to tell it worked.
+- [ ] **Self-contained.** Every script or file it names is in this repository.
+- [ ] **Checks pass.** `python3 scripts/check.py --write-manifest` and
+      `python3 -m unittest discover -s tests -v` (see AGENTS.md).
 
 If a pattern is useful in more than one profile or harness, abstract it and
 propose it here. Keep the concrete, machine-specific version in your local
