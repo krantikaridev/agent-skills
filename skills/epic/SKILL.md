@@ -46,7 +46,7 @@ After approval, record it in the tracker: one issue per story (`type:story`, the
 ## 6. Verify
 
 - Read every diff yourself against the story's criteria and scope.
-- Run the full test suite and story-specific checks. Screen changes are not done until someone has looked at the screen in the real launch path.
+- Run the full test suite and story-specific checks. Screen changes are not done until someone has looked at the screen in the real launch path; screen stories follow the ux-review skill.
 - Send back failures or scope creep with specific instructions; do not paper over them.
 
 ## 7. Summarize
