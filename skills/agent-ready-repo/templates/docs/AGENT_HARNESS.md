@@ -34,8 +34,8 @@ The main session owns direction, architecture, decomposition and final review.
 |---|---|---|
 | Signal triage | "Triage new input" | Proposals only |
 | Decision | Read-only planning; the vision process for direction | Decision recorded in `VISION.md`, `docs/ROADMAP.md` or an issue |
-| Epic | `/epic <milestone>` | Story issues, code, tests, one pull request |
-| Small task | "Do <story id>" | Small diff and test results |
+| Epic | `/epic <milestone>` | Sub-issues, code, tests, one pull request |
+| Small task | "Do <sub-issue id>" | Small diff and test results |
 | Review | The harness's review command | Findings to fix |
 
 ## Porting to another harness
@@ -48,34 +48,15 @@ When the harness setup changes, update this file in the same pull request.
 
 ## Branch protection
 
-`main` is protected so an agent cannot merge its own work:
+`main` is protected so an agent cannot merge its own work. The rules and the command are in `.github/BRANCH_PROTECTION.md`. Dry-run, then apply:
 
-- Require a pull request before merging.
-- Require a review from `<maintainer>`.
-- Require the status check named `check` to pass.
-- Do not allow force-pushes.
-- Do not allow direct pushes.
-- Do not allow bypass, including for administrators.
-
-Change this protection in the same pull request as any change to the check below.
+```bash
+bash scripts/protect-main.sh --repo <owner/name>
+bash scripts/protect-main.sh --apply --repo <owner/name>
+```
 
 ## Checks
 
-The required check is `check`. It runs `scripts/generate-codemap.sh` with `--check`, then the repository tests:
+The required status check is `ci`, from `.github/workflows/ci.yml`. It runs shellcheck, `scripts/generate-codemap.sh` with `--check`, and `scripts/check-client-terms.sh`.
 
-```yaml
-name: check
-on:
-  pull_request:
-  push:
-    branches: [main]
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash scripts/generate-codemap.sh --check
-      - run: <test command>
-```
-
-Unpinned network installs are not allowed by default. Pin every `npx` call to an exact version, for example `npx -y pkg@1.2.3`.
+Unpinned network installs are not allowed by default. Pin every `npx` call to an exact version, for example `npx -y pkg@1.2.3`. Pin every GitHub Action to a commit sha.

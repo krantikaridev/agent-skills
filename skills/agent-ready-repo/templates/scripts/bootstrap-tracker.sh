@@ -94,17 +94,17 @@ if [[ -n "$QUESTIONS" && ! -f "$QUESTIONS" ]]; then
   die 2 "error: --questions file not found"
 fi
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 if [[ ! -f "${SCRIPT_DIR}/../.github/labels.yml" ]]; then
   die 1 "error: ${SCRIPT_DIR}/../.github/labels.yml is missing. Copy the templates first."
 fi
-LABELS_FILE=$(CDPATH= cd -- "${SCRIPT_DIR}/../.github" && pwd)/labels.yml
+LABELS_FILE=$(CDPATH='' cd -- "${SCRIPT_DIR}/../.github" && pwd)/labels.yml
 
 reject_bad() {
   local what=$1 value=$2
-  case "$value" in
-    *\"*|*'\\'*|*$'\t'*) die 2 "error: ${what} contains a quote, backslash or tab" ;;
-  esac
+  if [[ "$value" == *\"* || "$value" == *\\* || "$value" == *$'\t'* ]]; then
+    die 2 "error: ${what} contains a quote, backslash or tab"
+  fi
 }
 
 WORKDIR=$(mktemp -d)
@@ -507,7 +507,7 @@ link_unless() {
       fi
       ;;
   esac
-  if [[ "$listed" -eq 1 ]] && printf '%s\n' "$ids" | grep -Fxq -- "$q_id"; then
+  if [[ "$listed" -eq 1 ]] && grep -Fxq -- "$q_id" <<< "$ids"; then
     echo "skip: ${kind} ${q_id} on ${epic_num}"
     return 0
   fi

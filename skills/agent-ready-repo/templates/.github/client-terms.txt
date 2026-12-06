@@ -1,0 +1,5 @@
+# Names that must not appear in this repository.
+# One name per line. A line starting with # is not checked.
+# Remove the leading # to enforce a name, for example:
+# <client>
+# <company>

@@ -181,7 +181,7 @@ out=$WORKDIR/CODEMAP.md
     else
       desc=$(describe_file "$entry")
     fi
-    printf '| `%s` | %s |\n' "$entry" "$desc"
+    printf '| %s | %s |\n' "\`$entry\`" "$desc"
   done < "$entries"
 } > "$out"
 

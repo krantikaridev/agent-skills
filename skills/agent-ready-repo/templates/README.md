@@ -3,7 +3,7 @@
 ## Start here
 
 1. Read `AGENTS.md`, then `VISION.md`. `VISION.md` stays a draft until `<maintainer>` approves it.
-2. Read `docs/ROADMAP.md`. Status, stories and open questions are in the issue tracker.
+2. Read `docs/ROADMAP.md`. Status, sub-issues and open questions are in the issue tracker.
 3. On a new harness, read `docs/AGENT_HARNESS.md` and `CLAUDE.md`.
 
 ## What's here
@@ -15,12 +15,24 @@
 | `docs/` | Roadmap, glossary, code map, harness guide, design notes |
 | `scripts/bootstrap-tracker.sh` | Labels, milestones, epics, questions and the links between them |
 | `scripts/generate-codemap.sh` | Regenerates `docs/CODEMAP.md` |
+| `scripts/protect-main.sh` | Branch protection for `main` |
+| `scripts/check-client-terms.sh` | Fails if a listed client name appears in another tracked file |
 | `input/` | Raw signals, gitignored |
-| `.github/` | Issue templates, the label catalog, issue types |
+| `.github/` | Issue templates, the label catalog, issue types, CI, branch protection |
 
 ## Milestones
 
 The sequence and what "done" means are in `docs/ROADMAP.md`. Each milestone has one epic labelled `status:proposed` until `<maintainer>` says yes. Questions that block a milestone are issues on that milestone.
+
+## Start a new project
+
+Use this repository as the GitHub template. Then:
+
+1. Protect `main`. Run `bash scripts/protect-main.sh --repo <owner/name>`, read the printed call, then run it again with `--apply`.
+2. Dry-run the tracker, then apply: `bash scripts/bootstrap-tracker.sh --repo <owner/name> --milestones "M0 Foundation,M1 <Milestone name>" --maintainer <login>`, then the same command with `--apply`.
+3. Fill `VISION.md`. It stays a draft until `<maintainer>` approves it.
+4. Open the first questions on the milestone they block.
+5. Paste the continue-the-plan prompt below to a fresh agent.
 
 ## Continue the plan
 

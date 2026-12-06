@@ -54,8 +54,8 @@ Title: Q<n>: <plain question, no internal names>
 <details><summary>Technical reference</summary></details>
 ```
 
-### Story or epic
-What the user gets (one sentence), acceptance criteria in plain words, out of scope, then a technical section.
+### Sub-issue or epic
+What the user gets (one sentence), acceptance criteria in plain words, out of scope, then a technical section. A sub-issue is one unit of work under an epic. Create it with the sub-issue link. The label `type:story` is the alias for that issue type.
 
 ### Long document
 Open with "What we need from reviewers", then a "Terms used" table, then the body.

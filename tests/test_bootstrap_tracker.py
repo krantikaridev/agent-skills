@@ -148,15 +148,21 @@ class BootstrapTrackerTests(unittest.TestCase):
             "docs/review/README.md",
             ".github/labels.yml",
             ".github/ISSUE_TYPES.md",
+            ".github/BRANCH_PROTECTION.md",
+            ".github/client-terms.txt",
+            ".github/workflows/ci.yml",
             ".github/ISSUE_TEMPLATE/question.md",
             ".github/ISSUE_TEMPLATE/epic.md",
-            ".github/ISSUE_TEMPLATE/story.md",
+            ".github/ISSUE_TEMPLATE/sub-issue.md",
             "scripts/bootstrap-tracker.sh",
             "scripts/generate-codemap.sh",
+            "scripts/protect-main.sh",
+            "scripts/check-client-terms.sh",
         ]
         for rel in expected:
             self.assertTrue((TEMPLATES / rel).is_file(), rel)
         self.assertFalse((TEMPLATES / "AGENT_HARNESS.md").exists())
+        self.assertFalse((TEMPLATES / ".github/ISSUE_TEMPLATE/story.md").exists())
         names = label_names()
         self.assertEqual(
             names,
