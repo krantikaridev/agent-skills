@@ -4,13 +4,14 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-usage: protect-main.sh [--dry-run|--apply] --repo owner/name [--linear-history]
+usage: protect-main.sh [--dry-run|--apply] --repo owner/name [--reviews <n>] [--linear-history]
 
 Dry-run is the default: print the branch-protection call and do not change the repository.
 --apply sends PUT repos/<owner>/<name>/branches/main/protection.
+--reviews is how many approving reviews to require. The default is 0.
 --linear-history also requires a linear history. The default leaves that off.
 
-Require a pull request, one approving review, and the status check ci.
+Require a pull request and the status check ci.
 Do not allow force-pushes or deletion. Enforce the rules for administrators.
 Uses the caller's gh authentication. Does not take a token.
 EOF
@@ -27,6 +28,7 @@ MODE=dry-run
 MODE_SET=0
 REPO=
 LINEAR=0
+REVIEWS=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -51,6 +53,11 @@ while [[ $# -gt 0 ]]; do
       LINEAR=1
       shift
       ;;
+    --reviews)
+      [[ $# -ge 2 && "$2" != --* ]] || die 2 "error: --reviews needs a non-negative integer"
+      REVIEWS=$2
+      shift 2
+      ;;
     -h|--help)
       usage
       exit 0
@@ -63,6 +70,10 @@ done
 
 [[ -n "$REPO" ]] || die 2 "error: --repo is required"
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || die 2 "error: --repo must be owner/name"
+owner=${REPO%%/*}
+name=${REPO#*/}
+[[ "$owner" != .* && "$name" != .* && "$name" != */* ]] || die 2 "error: --repo must be owner/name"
+[[ "$REVIEWS" =~ ^[0-9]+$ && ! "$REVIEWS" =~ ^0[0-9] ]] || die 2 "error: --reviews must be a non-negative integer"
 command -v gh >/dev/null 2>&1 || die 1 "error: gh is not on PATH. This script uses the caller's gh authentication and does not take a token."
 
 linear=false
@@ -78,7 +89,7 @@ body=$(cat <<EOF
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {
-    "required_approving_review_count": 1
+    "required_approving_review_count": ${REVIEWS}
   },
   "restrictions": null,
   "required_linear_history": ${linear},

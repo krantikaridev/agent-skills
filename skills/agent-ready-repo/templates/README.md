@@ -28,8 +28,8 @@ The sequence and what "done" means are in `docs/ROADMAP.md`. Each milestone has 
 
 Use this repository as the GitHub template. Then:
 
-1. Protect `main`. Run `bash scripts/protect-main.sh --repo <owner/name>`, read the printed call, then run it again with `--apply`.
-2. Dry-run the tracker, then apply: `bash scripts/bootstrap-tracker.sh --repo <owner/name> --milestones "M0 Foundation,M1 <Milestone name>" --maintainer <login>`, then the same command with `--apply`.
+1. Protect `main`. The default is `--reviews 0`. Read `.github/BRANCH_PROTECTION.md` before choosing another count. Run `bash scripts/protect-main.sh --repo <owner/name>`, read the printed call, then run it again with `--apply`.
+2. Dry-run the tracker, then apply. The dry-run reads through `gh` (authentication and network) and does not write. `bash scripts/bootstrap-tracker.sh --repo <owner/name> --milestones "M0 Foundation,M1 <Milestone name>" --maintainer <login>`, then the same command with `--apply`.
 3. Fill `VISION.md`. It stays a draft until `<maintainer>` approves it.
 4. Open the first questions on the milestone they block.
 5. Paste the continue-the-plan prompt below to a fresh agent.

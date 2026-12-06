@@ -94,19 +94,19 @@
     },
     {
       "path": "scripts/check.py",
-      "sha256": "4d35632f4e8a0ec74d9371ed0aee1c01542f83a6be3b02b89579a9279c472190"
+      "sha256": "adb4bd6657b5eed920e4a9adc11142db287e864ebeeff7b82269c2bd9cdea24b"
     },
     {
       "path": "skills/agent-ready-repo/SKILL.md",
-      "sha256": "1e54a749aed56e2b33fce22909d75face638b7d87083213c2b2c3b857b6c0e2b"
+      "sha256": "41c5f00353c02ead670b7eab1764084b50b9d51ce9bfd34927533d0051add98e"
     },
     {
       "path": "skills/agent-ready-repo/scripts/materialize-template.sh",
-      "sha256": "a2efe2ee3d068651fb118be4a198e29f7b1627d6d4f4e8088e4c44920c47c2da"
+      "sha256": "213f7cf6d46c95dbbaa76039b1211d6d04b82b77f595380cca09a56268409e8f"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md",
-      "sha256": "6f95fb7052697330298edc4d4c107d1db8b063ee6bd6e7086eead94c93272427"
+      "sha256": "79fd291f036807f51ac4a6e5c54686dd4013f7233541e79cec2e1fb0b02e6e46"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/ISSUE_TEMPLATE/epic.md",
@@ -142,7 +142,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/AGENTS.md",
-      "sha256": "38d5b29bb8ace5ee3d3cfae0de1381d503dfabcb84590cf57489e82cdb7cb495"
+      "sha256": "0e1b80b34f5f61cb316226c5626dc81d1f6f7130c03044b9f491ee57a7e77a1d"
     },
     {
       "path": "skills/agent-ready-repo/templates/CLAUDE.md",
@@ -150,7 +150,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/README.md",
-      "sha256": "75488a4408b79d8de9e2301b7105f821b0f3f475b8519c5e042c4bb34e1b3aaa"
+      "sha256": "0377566a878d19b1efbf5688a42267ed4255405377d445db198405b355b7e5f7"
     },
     {
       "path": "skills/agent-ready-repo/templates/VISION.md",
@@ -158,7 +158,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/AGENT_HARNESS.md",
-      "sha256": "83a0aec51401bca2670bb17e9f647c1e36f93d5f766c1dde226813428f040929"
+      "sha256": "b89209f65d191bd9c7de45bfaccd8405fbdfde3ba0aea60514da0921ba6789ae"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/CODEMAP.md",
@@ -182,11 +182,11 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/bootstrap-tracker.sh",
-      "sha256": "167f07e42228dccd16b0af1965fcbbe77fbe287bb9c346e0bb6f29d426e2d2e4"
+      "sha256": "76f7b77d8e8fd7a0f8bd5fc92495efb8ca5309a5b53cfb48468987540862125e"
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/check-client-terms.sh",
-      "sha256": "64a117de9306d95eb2ef65c3d3b255e5b660167c6a158622c7f1b9d09bf74969"
+      "sha256": "f7c6a9d88030094bc51e9edb6c1510d642dd0aeec1541c432f2b96cb88fdc647"
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/generate-codemap.sh",
@@ -194,7 +194,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/protect-main.sh",
-      "sha256": "8518c0f9f580dbc24584e63d4618d6ce84eb398392988809eb147de703858953"
+      "sha256": "894d4b2c5520ea435811064d6f409814ce4bd1311610d6faf3a8bd604fc11b91"
     },
     {
       "path": "skills/agent-signin/SKILL.md",
@@ -262,7 +262,7 @@
     },
     {
       "path": "tests/test_check.py",
-      "sha256": "4a1fc828b7de311abf9abe1271175329065138c5f73f60c00637877baabe3c10"
+      "sha256": "fb8f298838de19e8d8e34f8f1c244b0bace01f95d493cbb9335ee4364f4b39be"
     },
     {
       "path": "tests/test_generate_codemap.py",
@@ -270,7 +270,7 @@
     },
     {
       "path": "tests/test_materialize_template.py",
-      "sha256": "e218955e6beb2ba88b70cfd36308f4563d0fbe21a9699a4babed88e4e6519c62"
+      "sha256": "add33bcc9551c39eac301b98b2a6ec04232d1036706558b440a98a0d1a25fc4e"
     },
     {
       "path": "LICENSE",

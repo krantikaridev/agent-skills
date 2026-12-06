@@ -31,10 +31,11 @@ The template tree is `templates/`. It mirrors the repository root. `templates/do
 
 ## Template repository
 
-`skills/agent-ready-repo/scripts/materialize-template.sh` writes the template tree: it copies `templates/` (dotfiles included) to the output root, writes `TEMPLATE-SOURCE.md` with the source repo, path and commit, and regenerates `docs/CODEMAP.md`. The GitHub template repository that stays in sync with this skill is `krantikaridev/agent-repo-template`. After a change here, materialize into a checkout of that repository and open a pull request. `--check` fails when the checkout differs, except the source commit line in `TEMPLATE-SOURCE.md`.
+`skills/agent-ready-repo/scripts/materialize-template.sh` writes the template tree: it copies `templates/` (dotfiles included) to the output root, writes `TEMPLATE-SOURCE.md` with the source repo, path and commit, and regenerates `docs/CODEMAP.md`. Pass `--source-sha <sha>` to record a commit other than the current HEAD, such as the merge commit after this change lands. The GitHub template repository that stays in sync with this skill is `krantikaridev/agent-repo-template`. After a change here, materialize into a checkout of that repository and open a pull request. `--check` fails when the checkout differs, except the source commit line in `TEMPLATE-SOURCE.md`.
 
 ```bash
 bash skills/agent-ready-repo/scripts/materialize-template.sh <out-dir>
+bash skills/agent-ready-repo/scripts/materialize-template.sh --source-sha <sha> <out-dir>
 bash skills/agent-ready-repo/scripts/materialize-template.sh --check <out-dir>
 ```
 
@@ -42,7 +43,7 @@ bash skills/agent-ready-repo/scripts/materialize-template.sh --check <out-dir>
 
 In a project created from that template, follow the "Start a new project" section of its `README.md`. Replace `<project>`, `<maintainer>`, `<Milestone name>` and the other placeholders. If `VISION.md` already exists, do not overwrite it.
 
-Dry-run is the default. Read every printed call, then apply. The questions file is optional: one title per line, then ` | `, then the milestone that question blocks.
+Dry-run is the default. Read every printed call, then apply. A tracker dry-run still reads through `gh`, so it needs authentication and network, and it does not write. The questions file is optional: one title per line, then ` | `, then the milestone that question blocks.
 
 ```bash
 bash scripts/protect-main.sh --repo <owner/name>
@@ -53,7 +54,9 @@ bash scripts/bootstrap-tracker.sh --apply --repo <owner/name> --milestones "M0 F
 
 `scripts/bootstrap-tracker.sh` reads `.github/labels.yml` next to its parent. It creates labels, milestones, organization issue types when that API exists, one `status:proposed` epic per milestone, and the questions assigned to `<login>` on the milestone they block. Each question is a sub-issue of its epic, and the epic is blocked by those questions. Both links are tracker API calls. A `#n` in the body is not the link. Re-running skips what already exists. User-owned repositories have no issue-type API; the script warns and continues.
 
-`scripts/protect-main.sh` requires a pull request, one approving review, and the `ci` status check, and it blocks force-pushes, deletion, and administrator bypass. `.github/workflows/ci.yml` is that check: pinned shellcheck, `scripts/generate-codemap.sh` with `--check`, and `scripts/check-client-terms.sh`. Client names live only as commented placeholders in `.github/client-terms.txt` until a project lists its own.
+## Who approves
+
+`scripts/protect-main.sh` defaults to `--reviews 0`. It requires a pull request and the `ci` status check, and it blocks force-pushes, deletion, and administrator bypass. Read `templates/.github/BRANCH_PROTECTION.md` before passing `--reviews 1`: that count is only useful once a second account with write access will review. `.github/workflows/ci.yml` is the `ci` check: pinned shellcheck, `scripts/generate-codemap.sh` with `--check`, and `scripts/check-client-terms.sh`. Client names live only as commented placeholders in `.github/client-terms.txt` until a project lists its own.
 
 ## Steps
 

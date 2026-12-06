@@ -4,12 +4,13 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-usage: materialize-template.sh <out-dir>
-       materialize-template.sh --check <dir>
+usage: materialize-template.sh [--source-sha <sha>] <out-dir>
+       materialize-template.sh [--source-sha <sha>] --check <dir>
 
 Copy templates/ to <out-dir>, write TEMPLATE-SOURCE.md, and regenerate docs/CODEMAP.md.
 Running it again replaces that tree and leaves an existing .git directory in place.
---check exits non-zero when <dir> differs. The source commit line in TEMPLATE-SOURCE.md may differ.
+--source-sha records that commit instead of HEAD. Use the merge commit when regenerating after a squash.
+--check exits non-zero when <dir> differs, including a changed file mode. The source commit line in TEMPLATE-SOURCE.md may differ.
 EOF
 }
 
@@ -27,25 +28,34 @@ ROOT=$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)
 
 MODE="write"
 TARGET=
-case "${1:-}" in
-  -h|--help)
-    usage
-    exit 0
-    ;;
-  --check)
-    [[ $# -eq 2 ]] || die 2 "error: --check needs a directory"
-    MODE="check"
-    TARGET=$2
-    ;;
-  "")
-    die 2 "error: need an output directory or --check"
-    ;;
-  *)
-    [[ $# -eq 1 ]] || die 2 "error: unexpected arguments"
-    MODE="write"
-    TARGET=$1
-    ;;
-esac
+SOURCE_SHA=
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --check)
+      MODE="check"
+      shift
+      ;;
+    --source-sha)
+      [[ $# -ge 2 && "$2" != --* ]] || die 2 "error: --source-sha needs a 40-character commit sha"
+      SOURCE_SHA=$2
+      shift 2
+      ;;
+    --*)
+      die 2 "error: unknown argument $1"
+      ;;
+    *)
+      [[ -z "$TARGET" ]] || die 2 "error: unexpected arguments"
+      TARGET=$1
+      shift
+      ;;
+  esac
+done
+[[ -n "$TARGET" ]] || die 2 "error: need an output directory"
+[[ -z "$SOURCE_SHA" || "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || die 2 "error: --source-sha must be 40 hex characters"
 
 abs_path() {
   local path=$1
@@ -78,7 +88,11 @@ build_tree() {
   [[ -f "$dest/scripts/bootstrap-tracker.sh" && -f "$dest/scripts/generate-codemap.sh" ]] || die 1 "error: template scripts were not copied"
   repo=$(source_repo)
   rel=${TEMPLATES#"${ROOT}/"}
-  sha=$(git -C "$ROOT" rev-parse HEAD)
+  if [[ -n "$SOURCE_SHA" ]]; then
+    sha=$SOURCE_SHA
+  else
+    sha=$(git -C "$ROOT" rev-parse HEAD)
+  fi
   {
     printf '%s\n' "# Template source"
     printf '\n'
@@ -103,6 +117,22 @@ sync_tree() {
 
 normalize_source() {
   sed 's/^Source commit: .*/Source commit: <ignored>/' "$1"
+}
+
+same_modes() {
+  local src=$1 dest=$2 path rel
+  while IFS= read -r -d '' path || [[ -n "${path:-}" ]]; do
+    [[ -z "${path:-}" ]] && continue
+    rel=${path#"${src}/"}
+    if [[ -L "$path" || -L "${dest}/${rel}" ]]; then
+      printf '%s\n' "file type differs: ${rel}" >&2
+      return 1
+    fi
+    if [[ "$(stat -c '%a' "$path")" != "$(stat -c '%a' "${dest}/${rel}")" ]]; then
+      printf '%s\n' "mode differs: ${rel}" >&2
+      return 1
+    fi
+  done < <(find "$src" -type f -print0)
 }
 
 TARGET=$(abs_path "$TARGET")
@@ -130,6 +160,7 @@ if [[ "$MODE" == "check" ]]; then
     diff -u "$stage/target-source.md" "$stage/built-source.md" >&2 || true
     die 1 "error: TEMPLATE-SOURCE.md differs apart from the commit sha"
   fi
+  same_modes "$stage/tree" "$TARGET" || die 1 "error: the directory differs from the generated template"
 else
   sync_tree "$stage/tree" "$TARGET"
 fi

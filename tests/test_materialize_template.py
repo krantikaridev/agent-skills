@@ -1,5 +1,6 @@
 """Hermetic tests for materialize-template.sh. Uses this repo's git metadata, writes only under /tmp."""
 
+import json
 import os
 import subprocess
 import tempfile
@@ -64,6 +65,19 @@ class MaterializeTemplateTests(unittest.TestCase):
         readme.write_text(readme.read_text() + "\nExtra.\n")
         drifted = run(["--check", str(self.left)], Path(self.tmp.name))
         self.assertNotEqual(drifted.returncode, 0)
+
+    def test_source_sha_is_recorded_and_a_lost_exec_bit_fails_check(self):
+        sha = "0123456789abcdef0123456789abcdef01234567"
+        written = run(["--source-sha", sha, str(self.left)], Path(self.tmp.name))
+        self.assertEqual(written.returncode, 0, written.stderr)
+        self.assertIn(f"Source commit: {sha}\n", (self.left / "TEMPLATE-SOURCE.md").read_text())
+        bad = run(["--source-sha", "abc", str(self.right)], Path(self.tmp.name))
+        self.assertEqual(bad.returncode, 2)
+        script = self.left / "scripts" / "protect-main.sh"
+        script.chmod(script.stat().st_mode & ~0o111)
+        drifted = run(["--check", str(self.left)], Path(self.tmp.name))
+        self.assertNotEqual(drifted.returncode, 0)
+        self.assertIn("mode differs", drifted.stderr)
 
     def test_sync_replaces_extra_files_and_keeps_git(self):
         out = Path(self.tmp.name) / "existing"
@@ -130,6 +144,13 @@ class ClientTermsTests(unittest.TestCase):
         planted = self.check()
         self.assertNotEqual(planted.returncode, 0)
         self.assertIn("ZZZ-planted-term", planted.stderr)
+        terms = self.repo / ".github" / "client-terms.txt"
+        terms.write_text("ForbiddenWord\n")
+        (self.repo / "README.md").write_text("see forbiddenword here\n")
+        subprocess.run(["git", "add", "-A"], cwd=self.repo, check=True)
+        folded = self.check()
+        self.assertNotEqual(folded.returncode, 0)
+        self.assertIn("ForbiddenWord", folded.stderr)
 
 
 class ProtectMainTests(unittest.TestCase):
@@ -172,22 +193,41 @@ class ProtectMainTests(unittest.TestCase):
             check=False,
         )
 
+    def body(self, stdout):
+        marker = "body: "
+        return json.loads(stdout[stdout.index(marker) + len(marker):])
+
+    def expected_body(self, reviews, linear_history=False):
+        return {
+            "required_status_checks": {"strict": False, "contexts": ["ci"]},
+            "enforce_admins": True,
+            "required_pull_request_reviews": {"required_approving_review_count": reviews},
+            "restrictions": None,
+            "required_linear_history": linear_history,
+            "allow_force_pushes": False,
+            "allow_deletions": False,
+        }
+
     def test_dry_run_prints_protection_and_does_not_call_gh(self):
         result = self.run_script("--repo", "owner/name")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(result.stdout.startswith("mode: dry-run\n"))
         self.assertIn("repos/owner/name/branches/main/protection", result.stdout)
-        self.assertIn('"enforce_admins": true', result.stdout)
-        self.assertIn('"required_approving_review_count": 1', result.stdout)
-        self.assertIn('"contexts": ["ci"]', result.stdout)
-        self.assertIn('"allow_force_pushes": false', result.stdout)
-        self.assertIn('"allow_deletions": false', result.stdout)
-        self.assertIn('"required_linear_history": false', result.stdout)
+        self.assertEqual(self.body(result.stdout), self.expected_body(0))
         self.assertFalse(self.log.exists())
         linear = self.run_script("--repo", "owner/name", "--linear-history")
         self.assertEqual(linear.returncode, 0, linear.stderr)
-        self.assertIn('"required_linear_history": true', linear.stdout)
+        self.assertEqual(self.body(linear.stdout), self.expected_body(0, linear_history=True))
+        one = self.run_script("--reviews", "1", "--repo", "owner/name")
+        self.assertEqual(one.returncode, 0, one.stderr)
+        self.assertEqual(self.body(one.stdout), self.expected_body(1))
         self.assertFalse(self.log.exists())
+        for bad in ("../x", "./x", ".hidden/name", "name/.hidden", "owner/name/extra"):
+            rejected = self.run_script("--repo", bad)
+            self.assertEqual(rejected.returncode, 2, bad)
+        for bad_n in ("-1", "01", "1.5", "nope"):
+            rejected = self.run_script("--repo", "owner/name", "--reviews", bad_n)
+            self.assertEqual(rejected.returncode, 2, bad_n)
 
     def test_apply_calls_gh(self):
         result = self.run_script("--apply", "--repo", "owner/name")

@@ -48,7 +48,7 @@ When the harness setup changes, update this file in the same pull request.
 
 ## Branch protection
 
-`main` is protected so an agent cannot merge its own work. The rules and the command are in `.github/BRANCH_PROTECTION.md`. Dry-run, then apply:
+`main` is protected so an agent cannot merge its own work. The default is `--reviews 0`. Who approves, and when to require a review, is in `.github/BRANCH_PROTECTION.md`. Dry-run, then apply:
 
 ```bash
 bash scripts/protect-main.sh --repo <owner/name>

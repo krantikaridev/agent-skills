@@ -52,6 +52,21 @@ class CheckTests(unittest.TestCase):
         root = tree({"a.md": "npx -y pkg@1.2.3\n"})
         self.assertEqual(check.leaks(root, []), [])
 
+    def test_protection_doc_must_name_who_approves(self):
+        root = tree({
+            "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md": "# Branch protection\n--reviews 0\n`ci`\nforce-push\ndeletion\nadministrators\n",
+            "skills/agent-ready-repo/templates/scripts/protect-main.sh": "\n".join([
+                "REVIEWS=0",
+                '"enforce_admins": true',
+                '"allow_force_pushes": false',
+                '"allow_deletions": false',
+                '"contexts": ["ci"]',
+                '"required_approving_review_count": ${REVIEWS}',
+                "",
+            ]),
+        })
+        self.assertTrue(any("Who approves" in line for line in check.check_protection(root)))
+
     def test_stale_manifest_fails(self):
         root = tree({"skills/demo/SKILL.md": GOOD, "manifest.json": "{}"})
         self.assertIn("out of date", check.check_manifest(root)[0])

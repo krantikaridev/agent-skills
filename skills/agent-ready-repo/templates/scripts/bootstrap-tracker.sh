@@ -7,6 +7,7 @@ usage() {
 usage: bootstrap-tracker.sh [--dry-run|--apply] --repo owner/name --milestones "M0 Foundation,M1 ..." --maintainer <login> [--questions file]
 
 Dry-run is the default: print every gh call and do not change the repository.
+It still reads labels, milestones, issues and issue types through gh, so it needs authentication and network.
 --apply performs the writes. Re-running skips labels, milestones, issue types and issues that already exist, and skips a relationship that is already linked.
 
 --questions file: one title per line, then " | ", then the milestone that question blocks.
@@ -88,7 +89,7 @@ done
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || die 2 "error: --repo must be owner/name"
 owner=${REPO%%/*}
 name=${REPO#*/}
-[[ "$owner" != "." && "$owner" != ".." && "$name" != "." && "$name" != ".." ]] || die 2 "error: --repo must be owner/name"
+[[ "$owner" != .* && "$name" != .* && "$name" != */* ]] || die 2 "error: --repo must be owner/name"
 [[ "$MAINTAINER" =~ ^[A-Za-z0-9-]+$ ]] || die 2 "error: --maintainer must be a login, without @"
 if [[ -n "$QUESTIONS" && ! -f "$QUESTIONS" ]]; then
   die 2 "error: --questions file not found"

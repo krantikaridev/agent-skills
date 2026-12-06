@@ -27,7 +27,8 @@ TEXT_NAMES = {".gitignore"}
 SKIP_DIRS = {".git", "__pycache__", "tmp"}
 
 LEAK_PATTERNS = {
-    # The host must contain a letter, so a pinned `pkg@1.2.3` is not an address.
+    # The host's first label must start with a letter, so a pinned pkg@1.2.3 is not
+    # an address. A host whose first label starts with a digit is not matched.
     "email address": re.compile(r"\b[\w.+-]+@(?!example\.)[A-Za-z][\w.-]*\.[A-Za-z][\w.]*\b"),
     "home path": re.compile(r"/(?:Users|home)/(?!Shared\b|<)[\w.-]+"),
     "local port": re.compile(r"\b(?:localhost|127\.0\.0\.1):\d+"),
@@ -140,6 +141,34 @@ def manifest(root: Path) -> dict:
     }
 
 
+def check_protection(root: Path) -> list[str]:
+    """The template's branch-protection script and its doc describe the same rules."""
+    doc = root / "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md"
+    script = root / "skills/agent-ready-repo/templates/scripts/protect-main.sh"
+    out = []
+    if not doc.is_file() or not script.is_file():
+        return ["FAIL branch protection doc or script is missing"]
+    text = doc.read_text()
+    code = script.read_text()
+    if "## Who approves" not in text:
+        out.append("FAIL branch protection doc is missing the Who approves section")
+    for phrase in ("--reviews 0", "`ci`", "force-push", "deletion", "administrators"):
+        if phrase not in text:
+            out.append(f"FAIL branch protection doc is missing {phrase}")
+    if not re.search(r"^REVIEWS=0$", code, re.M):
+        out.append("FAIL protect-main.sh default review count is not 0")
+    for piece in (
+        '"enforce_admins": true',
+        '"allow_force_pushes": false',
+        '"allow_deletions": false',
+        '"contexts": ["ci"]',
+        '"required_approving_review_count": ${REVIEWS}',
+    ):
+        if piece not in code:
+            out.append(f"FAIL protect-main.sh protection body is missing {piece}")
+    return out
+
+
 def check_manifest(root: Path) -> list[str]:
     try:
         have = json.loads((root / "manifest.json").read_text())
@@ -160,7 +189,13 @@ def main(argv: list[str]) -> int:
     elif argv in ([], ["--write-manifest"]):
         if argv:
             (ROOT / "manifest.json").write_text(json.dumps(manifest(ROOT), indent=2) + "\n")
-        problems = check_units(ROOT) + check_refs(ROOT) + leaks(ROOT, private_words(ROOT)) + check_manifest(ROOT)
+        problems = (
+            check_units(ROOT)
+            + check_refs(ROOT)
+            + check_protection(ROOT)
+            + leaks(ROOT, private_words(ROOT))
+            + check_manifest(ROOT)
+        )
     else:
         print(__doc__)
         return 3

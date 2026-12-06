@@ -27,7 +27,7 @@ while IFS= read -r raw || [[ -n "$raw" ]]; do
   while IFS= read -r -d '' path || [[ -n "${path:-}" ]]; do
     [[ -z "${path:-}" ]] && continue
     [[ "$path" == ".github/client-terms.txt" ]] && continue
-    if grep -F -I -n -e "$term" -- "$path" >&2; then
+    if grep -F -I -i -n -e "$term" -- "$path" >&2; then
       printf '%s\n' "client term found: ${term}" >&2
       failed=1
     fi
