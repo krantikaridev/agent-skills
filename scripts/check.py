@@ -22,11 +22,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".html", ".css"}
+TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".html", ".css", ".sh"}
+TEXT_NAMES = {".gitignore"}
 SKIP_DIRS = {".git", "__pycache__", "tmp"}
 
 LEAK_PATTERNS = {
-    "email address": re.compile(r"\b[\w.+-]+@(?!example\.)[\w-]+\.[\w.]+\b"),
+    # The host must contain a letter, so a pinned `pkg@1.2.3` is not an address.
+    "email address": re.compile(r"\b[\w.+-]+@(?!example\.)[A-Za-z][\w.-]*\.[A-Za-z][\w.]*\b"),
     "home path": re.compile(r"/(?:Users|home)/(?!Shared\b|<)[\w.-]+"),
     "local port": re.compile(r"\b(?:localhost|127\.0\.0\.1):\d+"),
 }
@@ -37,7 +39,9 @@ FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 def text_files(root: Path):
     for p in sorted(root.rglob("*")):
-        if p.is_file() and p.suffix in TEXT_SUFFIXES and not SKIP_DIRS & set(p.relative_to(root).parts):
+        if not p.is_file() or SKIP_DIRS & set(p.relative_to(root).parts):
+            continue
+        if p.suffix in TEXT_SUFFIXES or p.name in TEXT_NAMES:
             yield p
 
 
@@ -99,16 +103,26 @@ def check_units(root: Path) -> list[str]:
     return out
 
 
+def ref_exists(root: Path, src: Path, ref: str) -> bool:
+    """True when a backticked path is in this repo, or is a template copied into another one."""
+    if "<" in ref:
+        return True
+    base = src.parent if ref.startswith("templates/") else root
+    if (base / ref).exists():
+        return True
+    skills = root / "skills"
+    if skills.is_dir() and any(hit.is_file() for hit in skills.glob("*/templates/" + ref)):
+        return True
+    return False
+
+
 def check_refs(root: Path) -> list[str]:
     out = []
     for p in text_files(root):
         if p.suffix != ".md":
             continue
         for ref in REF.findall(p.read_text()):
-            if "<" in ref:
-                continue
-            base = p.parent if ref.startswith("templates/") else root
-            if not (base / ref).exists():
+            if not ref_exists(root, p, ref):
                 out.append(f"FAIL ref {p.relative_to(root)}: `{ref}` does not exist in this repository")
     return out
 

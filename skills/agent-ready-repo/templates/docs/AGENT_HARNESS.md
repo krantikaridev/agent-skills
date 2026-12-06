@@ -10,7 +10,7 @@ This repository is worked on with changing AI harnesses. This file records the c
 | `VISION.md` | Direction and the accept/resist test |
 | `docs/ROADMAP.md` | Milestone sequence |
 | <issue tracker> | Status, stories, acceptance criteria, open questions |
-| `docs/CODEMAP.md` | Where public names live (generated) |
+| `docs/CODEMAP.md` | Top-level directories and key files (generated; do not hand-edit) |
 
 Durable knowledge never lives only in a tool's memory or chat history.
 
@@ -45,3 +45,37 @@ The main session owns direction, architecture, decomposition and final review.
 - Skills: `SKILL.md` bodies are reusable prompts. `$ARGUMENTS` means the text typed after the command.
 
 When the harness setup changes, update this file in the same pull request.
+
+## Branch protection
+
+`main` is protected so an agent cannot merge its own work:
+
+- Require a pull request before merging.
+- Require a review from `<maintainer>`.
+- Require the status check named `check` to pass.
+- Do not allow force-pushes.
+- Do not allow direct pushes.
+- Do not allow bypass, including for administrators.
+
+Change this protection in the same pull request as any change to the check below.
+
+## Checks
+
+The required check is `check`. It runs `scripts/generate-codemap.sh` with `--check`, then the repository tests:
+
+```yaml
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/generate-codemap.sh --check
+      - run: <test command>
+```
+
+Unpinned network installs are not allowed by default. Pin every `npx` call to an exact version, for example `npx -y pkg@1.2.3`.

@@ -20,10 +20,10 @@ A fresh agent can take the next not-started increment and propose a small, testa
 
 ## Development workflow
 
-1. Pick the smallest useful not-started slice from the open milestone. Never start an issue labelled `status:proposed` without explicit approval.
+1. Read the open milestone's questions first. Pick the smallest useful not-started slice. Never start an issue labelled `status:proposed` without explicit approval.
 2. Read the code and tests involved before changing them; do not assume planned architecture exists.
 3. Add or update focused tests with the change.
-4. Run <full test command> and <lint and format commands>. After adding or renaming public names, run <code-map command>.
+4. Run <full test command> and <lint and format commands>. After adding, renaming or removing a top-level directory or key file, run bash `scripts/generate-codemap.sh`.
 5. Open a pull request and let review and CI gate the merge. Do not bypass protections.
 
 ## Code conventions
