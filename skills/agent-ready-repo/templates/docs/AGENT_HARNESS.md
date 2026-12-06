@@ -10,7 +10,7 @@ This repository is worked on with changing AI harnesses. This file records the c
 | `VISION.md` | Direction and the accept/resist test |
 | `docs/ROADMAP.md` | Milestone sequence |
 | <issue tracker> | Status, stories, acceptance criteria, open questions |
-| `docs/CODEMAP.md` | Where public names live (generated) |
+| `docs/CODEMAP.md` | Top-level directories and key files (generated; do not hand-edit) |
 
 Durable knowledge never lives only in a tool's memory or chat history.
 
@@ -34,8 +34,8 @@ The main session owns direction, architecture, decomposition and final review.
 |---|---|---|
 | Signal triage | "Triage new input" | Proposals only |
 | Decision | Read-only planning; the vision process for direction | Decision recorded in `VISION.md`, `docs/ROADMAP.md` or an issue |
-| Epic | `/epic <milestone>` | Story issues, code, tests, one pull request |
-| Small task | "Do <story id>" | Small diff and test results |
+| Epic | `/epic <milestone>` | Sub-issues, code, tests, one pull request |
+| Small task | "Do <sub-issue id>" | Small diff and test results |
 | Review | The harness's review command | Findings to fix |
 
 ## Porting to another harness
@@ -45,3 +45,18 @@ The main session owns direction, architecture, decomposition and final review.
 - Skills: `SKILL.md` bodies are reusable prompts. `$ARGUMENTS` means the text typed after the command.
 
 When the harness setup changes, update this file in the same pull request.
+
+## Branch protection
+
+`main` is protected so an agent cannot merge its own work. The default is `--reviews 0`. Who approves, and when to require a review, is in `.github/BRANCH_PROTECTION.md`. Dry-run, then apply:
+
+```bash
+bash scripts/protect-main.sh --repo <owner/name>
+bash scripts/protect-main.sh --apply --repo <owner/name>
+```
+
+## Checks
+
+The required status check is `ci`, from `.github/workflows/ci.yml`. It runs shellcheck, `scripts/generate-codemap.sh` with `--check`, and `scripts/check-client-terms.sh`.
+
+Unpinned network installs are not allowed by default. Pin every `npx` call to an exact version, for example `npx -y pkg@1.2.3`. Pin every GitHub Action to a commit sha.

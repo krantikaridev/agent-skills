@@ -21,7 +21,7 @@ Needs Git and Python 3.9 or later. No accounts, services or spend.
 | opencode | skills via config | agents via config | `AGENTS.md` |
 | Anything else | point it at `skills/` in its rules file: "before a non-trivial task, check whether a skill in `<path>/skills/` matches and load it" | run the role prompt inline | `AGENTS.md` |
 
-For a new repository, start with the `agent-ready-repo` skill: it sets up `AGENTS.md`, the vision, planning in the tracker and the harness guide, using the templates in `skills/agent-ready-repo/templates/`.
+For a new repository, start with the `agent-ready-repo` skill. `skills/agent-ready-repo/scripts/materialize-template.sh` writes the template tree; inside that tree, dry-run `scripts/bootstrap-tracker.sh`, then run it with `--apply`.
 
 ## 3. Import into an agent fleet
 

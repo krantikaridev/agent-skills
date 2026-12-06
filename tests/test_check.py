@@ -48,12 +48,52 @@ class CheckTests(unittest.TestCase):
         root = tree({"a.md": "/Users/Shared/<channel>/ and /Users/<you>/ and user@example.com\n"})
         self.assertEqual(check.leaks(root, []), [])
 
+    def test_version_pin_is_not_an_email(self):
+        root = tree({"a.md": "npx -y pkg@1.2.3\n"})
+        self.assertEqual(check.leaks(root, []), [])
+
+    def test_protection_doc_must_name_who_approves(self):
+        root = tree({
+            "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md": "# Branch protection\n--reviews 0\n`ci`\nforce-push\ndeletion\nadministrators\n",
+            "skills/agent-ready-repo/templates/scripts/protect-main.sh": "\n".join([
+                "REVIEWS=0",
+                '"enforce_admins": true',
+                '"allow_force_pushes": false',
+                '"allow_deletions": false',
+                '"contexts": ["ci"]',
+                '"required_approving_review_count": ${REVIEWS}',
+                "",
+            ]),
+        })
+        self.assertTrue(any("Who approves" in line for line in check.check_protection(root)))
+
     def test_stale_manifest_fails(self):
         root = tree({"skills/demo/SKILL.md": GOOD, "manifest.json": "{}"})
         self.assertIn("out of date", check.check_manifest(root)[0])
 
     def test_path_mode_blocked_on_missing_folder(self):
         self.assertEqual(check.main(["--path", "/nonexistent-folder-for-test"]), 3)
+
+    def test_shell_and_gitignore_are_tracked_text(self):
+        root = tree({
+            "scripts/demo.sh": "echo ok\n",
+            ".gitignore": "input/\n",
+            "skills/demo/SKILL.md": GOOD,
+        })
+        paths = [str(p.relative_to(root)) for p in check.text_files(root)]
+        self.assertIn("scripts/demo.sh", paths)
+        self.assertIn(".gitignore", paths)
+
+    def test_template_script_ref_resolves(self):
+        root = tree({
+            "skills/demo/SKILL.md": GOOD + "Run `scripts/bootstrap-tracker.sh`.\n",
+            "skills/demo/templates/scripts/bootstrap-tracker.sh": "#!/bin/sh\n",
+        })
+        self.assertEqual(check.check_refs(root), [])
+
+    def test_missing_template_script_ref_fails(self):
+        root = tree({"skills/demo/SKILL.md": GOOD + "Run `scripts/missing.sh`.\n"})
+        self.assertIn("does not exist", check.check_refs(root)[0])
 
 
 if __name__ == "__main__":

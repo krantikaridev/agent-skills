@@ -1,0 +1,50 @@
+# Portable label catalog. Projects add their own needs:* labels (needs:<role>) beside the four below.
+# size:* is an estimate in agent-hours and tokens, not calendar time.
+- name: type:epic
+  color: "5319e7"
+  description: "Milestone-sized work. Open with status:proposed until an explicit yes."
+- name: type:story
+  color: "0e8a16"
+  description: "One sub-issue under an epic. Alias for the Story issue type."
+- name: type:question
+  color: "d93f0b"
+  description: "A decision that blocks a milestone."
+- name: type:research
+  color: "1d76db"
+  description: "A written investigation. Not implementation."
+- name: type:retro
+  color: "e99695"
+  description: "A retrospective note. Status stays in the tracker."
+- name: status:proposed
+  color: "c5def5"
+  description: "Do not implement until the maintainer gives an explicit yes."
+- name: status:blocked
+  color: "b60205"
+  description: "Waiting on a formal blocked-by link."
+- name: needs:maintainer
+  color: "0052cc"
+  description: "The maintainer must decide before work continues."
+- name: needs:product
+  color: "6f42c1"
+  description: "A product decision is required before work continues."
+- name: needs:client
+  color: "f9d0c4"
+  description: "A client decision is required before work continues."
+- name: needs:domain
+  color: "006b75"
+  description: "A domain decision is required before work continues."
+- name: size:S
+  color: "c2e0c6"
+  description: "Up to 1 agent-hour and about 50k tokens."
+- name: size:M
+  color: "fbca04"
+  description: "Up to 4 agent-hours and about 200k tokens."
+- name: size:L
+  color: "f0ad4e"
+  description: "Up to 8 agent-hours and about 500k tokens."
+- name: size:XL
+  color: "8b0000"
+  description: "More than 8 agent-hours or more than 500k tokens."
+- name: decision:provisional
+  color: "fef2c0"
+  description: "Decided in the open. The owner still has to confirm."

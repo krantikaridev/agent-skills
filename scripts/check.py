@@ -22,11 +22,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".html", ".css"}
+TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".html", ".css", ".sh"}
+TEXT_NAMES = {".gitignore"}
 SKIP_DIRS = {".git", "__pycache__", "tmp"}
 
 LEAK_PATTERNS = {
-    "email address": re.compile(r"\b[\w.+-]+@(?!example\.)[\w-]+\.[\w.]+\b"),
+    # The host's first label must start with a letter, so a pinned pkg@1.2.3 is not
+    # an address. A host whose first label starts with a digit is not matched.
+    "email address": re.compile(r"\b[\w.+-]+@(?!example\.)[A-Za-z][\w.-]*\.[A-Za-z][\w.]*\b"),
     "home path": re.compile(r"/(?:Users|home)/(?!Shared\b|<)[\w.-]+"),
     "local port": re.compile(r"\b(?:localhost|127\.0\.0\.1):\d+"),
 }
@@ -37,7 +40,9 @@ FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 def text_files(root: Path):
     for p in sorted(root.rglob("*")):
-        if p.is_file() and p.suffix in TEXT_SUFFIXES and not SKIP_DIRS & set(p.relative_to(root).parts):
+        if not p.is_file() or SKIP_DIRS & set(p.relative_to(root).parts):
+            continue
+        if p.suffix in TEXT_SUFFIXES or p.name in TEXT_NAMES:
             yield p
 
 
@@ -99,16 +104,26 @@ def check_units(root: Path) -> list[str]:
     return out
 
 
+def ref_exists(root: Path, src: Path, ref: str) -> bool:
+    """True when a backticked path is in this repo, or is a template copied into another one."""
+    if "<" in ref:
+        return True
+    base = src.parent if ref.startswith("templates/") else root
+    if (base / ref).exists():
+        return True
+    skills = root / "skills"
+    if skills.is_dir() and any(hit.is_file() for hit in skills.glob("*/templates/" + ref)):
+        return True
+    return False
+
+
 def check_refs(root: Path) -> list[str]:
     out = []
     for p in text_files(root):
         if p.suffix != ".md":
             continue
         for ref in REF.findall(p.read_text()):
-            if "<" in ref:
-                continue
-            base = p.parent if ref.startswith("templates/") else root
-            if not (base / ref).exists():
+            if not ref_exists(root, p, ref):
                 out.append(f"FAIL ref {p.relative_to(root)}: `{ref}` does not exist in this repository")
     return out
 
@@ -124,6 +139,34 @@ def manifest(root: Path) -> dict:
             if p.exists()
         ],
     }
+
+
+def check_protection(root: Path) -> list[str]:
+    """The template's branch-protection script and its doc describe the same rules."""
+    doc = root / "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md"
+    script = root / "skills/agent-ready-repo/templates/scripts/protect-main.sh"
+    out = []
+    if not doc.is_file() or not script.is_file():
+        return ["FAIL branch protection doc or script is missing"]
+    text = doc.read_text()
+    code = script.read_text()
+    if "## Who approves" not in text:
+        out.append("FAIL branch protection doc is missing the Who approves section")
+    for phrase in ("--reviews 0", "`ci`", "force-push", "deletion", "administrators"):
+        if phrase not in text:
+            out.append(f"FAIL branch protection doc is missing {phrase}")
+    if not re.search(r"^REVIEWS=0$", code, re.M):
+        out.append("FAIL protect-main.sh default review count is not 0")
+    for piece in (
+        '"enforce_admins": true',
+        '"allow_force_pushes": false',
+        '"allow_deletions": false',
+        '"contexts": ["ci"]',
+        '"required_approving_review_count": ${REVIEWS}',
+    ):
+        if piece not in code:
+            out.append(f"FAIL protect-main.sh protection body is missing {piece}")
+    return out
 
 
 def check_manifest(root: Path) -> list[str]:
@@ -146,7 +189,13 @@ def main(argv: list[str]) -> int:
     elif argv in ([], ["--write-manifest"]):
         if argv:
             (ROOT / "manifest.json").write_text(json.dumps(manifest(ROOT), indent=2) + "\n")
-        problems = check_units(ROOT) + check_refs(ROOT) + leaks(ROOT, private_words(ROOT)) + check_manifest(ROOT)
+        problems = (
+            check_units(ROOT)
+            + check_refs(ROOT)
+            + check_protection(ROOT)
+            + leaks(ROOT, private_words(ROOT))
+            + check_manifest(ROOT)
+        )
     else:
         print(__doc__)
         return 3

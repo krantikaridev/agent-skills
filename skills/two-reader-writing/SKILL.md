@@ -26,7 +26,15 @@ Both must be able to answer or act without asking what a word means. The rules f
 
 ## Issue metadata
 
-Set at creation: issue type, milestone (the one that cannot close without it), assignee, `type:*` and `needs:*` labels, and relationships (sub-issue, blocked-by, relates-to) rather than prose. Refer to other issues by number so links work both ways. Every file path is a link.
+Set all of these on the create call, before any comment:
+
+- Issue type, when the tracker has them: Epic, Story, Question, Research, Task or Bug
+- Milestone: the one that cannot close while this issue is open
+- Assignee
+- Labels: the matching `type:*`, and a `needs:*` label when a person must decide
+- Formal links: blocked-by, sub-issue and relates-to, through the tracker API
+
+A `#n` mention in the body does not create a link. Every file path is a full URL.
 
 ## Templates
 
@@ -46,8 +54,8 @@ Title: Q<n>: <plain question, no internal names>
 <details><summary>Technical reference</summary></details>
 ```
 
-### Story or epic
-What the user gets (one sentence), acceptance criteria in plain words, out of scope, then a technical section.
+### Sub-issue or epic
+What the user gets (one sentence), acceptance criteria in plain words, out of scope, then a technical section. A sub-issue is one unit of work under an epic. Create it with the sub-issue link. The label `type:story` is the alias for that issue type.
 
 ### Long document
 Open with "What we need from reviewers", then a "Terms used" table, then the body.
