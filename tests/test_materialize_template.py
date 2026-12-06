@@ -231,9 +231,9 @@ class ProtectMainTests(unittest.TestCase):
         for bad in ("../x", "./x", ".hidden/name", "name/.hidden", "owner/name/extra"):
             rejected = self.run_script("--repo", bad)
             self.assertEqual(rejected.returncode, 2, bad)
-        for bad_n in ("-1", "01", "1.5", "nope", "7"):
+        for bad_n in ("-1", "01", "07", "1.5", "nope", "7", "", "18446744073709551616", "18446744073709551622"):
             rejected = self.run_script("--repo", "owner/name", "--reviews", bad_n)
-            self.assertEqual(rejected.returncode, 2, bad_n)
+            self.assertEqual(rejected.returncode, 2, bad_n or "empty")
 
     def test_apply_calls_gh(self):
         result = self.run_script("--apply", "--repo", "owner/name")

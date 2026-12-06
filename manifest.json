@@ -194,7 +194,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/protect-main.sh",
-      "sha256": "4edd63daf788977b8fae5a452536dfe72e0bd7b6dfe9b142797e635775f7f9dc"
+      "sha256": "aacf94a80c28afe075d7dfb3ed278065b141b3f9aff7066b25fa84d75cc19995"
     },
     {
       "path": "skills/agent-signin/SKILL.md",
@@ -270,7 +270,7 @@
     },
     {
       "path": "tests/test_materialize_template.py",
-      "sha256": "d4af032cd1aaf4882a4571e181618027ac542f6638b05cc907d03561b66088ac"
+      "sha256": "478f4ba6bb593ab6b26d9126dd66c8cfd71a08cffd815152b54b67586ac60473"
     },
     {
       "path": "LICENSE",

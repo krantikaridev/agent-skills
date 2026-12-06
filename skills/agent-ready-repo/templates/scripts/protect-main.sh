@@ -54,7 +54,7 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --reviews)
-      [[ $# -ge 2 && "$2" != --* ]] || die 2 "error: --reviews needs a non-negative integer"
+      [[ $# -ge 2 && "$2" != --* ]] || die 2 "error: --reviews must be an integer from 0 to 6"
       REVIEWS=$2
       shift 2
       ;;
@@ -73,7 +73,8 @@ done
 owner=${REPO%%/*}
 name=${REPO#*/}
 [[ "$owner" != .* && "$name" != .* && "$name" != */* ]] || die 2 "error: --repo must be owner/name"
-[[ "$REVIEWS" =~ ^[0-9]+$ && ! "$REVIEWS" =~ ^0[0-9] && "$REVIEWS" -le 6 ]] || die 2 "error: --reviews must be an integer from 0 to 6"
+# Compare the text only. A numeric test wraps past 2^64 and would accept a huge value.
+[[ "$REVIEWS" =~ ^[0-6]$ ]] || die 2 "error: --reviews must be an integer from 0 to 6"
 command -v gh >/dev/null 2>&1 || die 1 "error: gh is not on PATH. This script uses the caller's gh authentication and does not take a token."
 
 linear=false
