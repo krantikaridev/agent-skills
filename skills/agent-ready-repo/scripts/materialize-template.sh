@@ -43,6 +43,7 @@ while [[ $# -gt 0 ]]; do
       [[ $# -ge 2 && "$2" != --* ]] || die 2 "error: --source-sha needs a 40-character commit sha"
       SOURCE_SHA=$2
       shift 2
+      [[ "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || die 2 "error: --source-sha must be 40 hex characters"
       ;;
     --*)
       die 2 "error: unknown argument $1"

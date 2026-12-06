@@ -102,7 +102,7 @@
     },
     {
       "path": "skills/agent-ready-repo/scripts/materialize-template.sh",
-      "sha256": "213f7cf6d46c95dbbaa76039b1211d6d04b82b77f595380cca09a56268409e8f"
+      "sha256": "75516af0f8ddd060acaa7c114add933728c244cb0d89f5b11cb0d7f212afa754"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/BRANCH_PROTECTION.md",
@@ -194,7 +194,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/protect-main.sh",
-      "sha256": "894d4b2c5520ea435811064d6f409814ce4bd1311610d6faf3a8bd604fc11b91"
+      "sha256": "aacf94a80c28afe075d7dfb3ed278065b141b3f9aff7066b25fa84d75cc19995"
     },
     {
       "path": "skills/agent-signin/SKILL.md",
@@ -270,7 +270,7 @@
     },
     {
       "path": "tests/test_materialize_template.py",
-      "sha256": "add33bcc9551c39eac301b98b2a6ec04232d1036706558b440a98a0d1a25fc4e"
+      "sha256": "478f4ba6bb593ab6b26d9126dd66c8cfd71a08cffd815152b54b67586ac60473"
     },
     {
       "path": "LICENSE",

@@ -73,6 +73,9 @@ class MaterializeTemplateTests(unittest.TestCase):
         self.assertIn(f"Source commit: {sha}\n", (self.left / "TEMPLATE-SOURCE.md").read_text())
         bad = run(["--source-sha", "abc", str(self.right)], Path(self.tmp.name))
         self.assertEqual(bad.returncode, 2)
+        empty = run(["--source-sha", "", str(self.right)], Path(self.tmp.name))
+        self.assertEqual(empty.returncode, 2, empty.stderr)
+        self.assertFalse((self.right / "TEMPLATE-SOURCE.md").exists())
         script = self.left / "scripts" / "protect-main.sh"
         script.chmod(script.stat().st_mode & ~0o111)
         drifted = run(["--check", str(self.left)], Path(self.tmp.name))
@@ -221,13 +224,16 @@ class ProtectMainTests(unittest.TestCase):
         one = self.run_script("--reviews", "1", "--repo", "owner/name")
         self.assertEqual(one.returncode, 0, one.stderr)
         self.assertEqual(self.body(one.stdout), self.expected_body(1))
+        six = self.run_script("--reviews", "6", "--repo", "owner/name")
+        self.assertEqual(six.returncode, 0, six.stderr)
+        self.assertEqual(self.body(six.stdout), self.expected_body(6))
         self.assertFalse(self.log.exists())
         for bad in ("../x", "./x", ".hidden/name", "name/.hidden", "owner/name/extra"):
             rejected = self.run_script("--repo", bad)
             self.assertEqual(rejected.returncode, 2, bad)
-        for bad_n in ("-1", "01", "1.5", "nope"):
+        for bad_n in ("-1", "01", "07", "1.5", "nope", "7", "", "18446744073709551616", "18446744073709551622"):
             rejected = self.run_script("--repo", "owner/name", "--reviews", bad_n)
-            self.assertEqual(rejected.returncode, 2, bad_n)
+            self.assertEqual(rejected.returncode, 2, bad_n or "empty")
 
     def test_apply_calls_gh(self):
         result = self.run_script("--apply", "--repo", "owner/name")
