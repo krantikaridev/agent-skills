@@ -8,7 +8,7 @@ usage: protect-main.sh [--dry-run|--apply] --repo owner/name [--reviews <n>] [--
 
 Dry-run is the default: print the branch-protection call and do not change the repository.
 --apply sends PUT repos/<owner>/<name>/branches/main/protection.
---reviews is how many approving reviews to require. The default is 0.
+--reviews is how many approving reviews to require, from 0 to 6. The default is 0.
 --linear-history also requires a linear history. The default leaves that off.
 
 Require a pull request and the status check ci.
@@ -73,7 +73,7 @@ done
 owner=${REPO%%/*}
 name=${REPO#*/}
 [[ "$owner" != .* && "$name" != .* && "$name" != */* ]] || die 2 "error: --repo must be owner/name"
-[[ "$REVIEWS" =~ ^[0-9]+$ && ! "$REVIEWS" =~ ^0[0-9] ]] || die 2 "error: --reviews must be a non-negative integer"
+[[ "$REVIEWS" =~ ^[0-9]+$ && ! "$REVIEWS" =~ ^0[0-9] && "$REVIEWS" -le 6 ]] || die 2 "error: --reviews must be an integer from 0 to 6"
 command -v gh >/dev/null 2>&1 || die 1 "error: gh is not on PATH. This script uses the caller's gh authentication and does not take a token."
 
 linear=false
