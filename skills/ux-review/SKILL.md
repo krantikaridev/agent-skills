@@ -47,6 +47,8 @@ Do not add a package without approval.
 - Every mode has a visible state in words: on or off, saved, error. Colour alone is not a state.
 - Generous whitespace and a clear type scale, both taken from tokens, not typed as literals.
 - Every control has a keyboard path and a sensible focus order.
+- A control that cannot be used (disabled, loading, no permission) does not look like the primary action.
+- A region scrolls on its own only when it is the page's one scroll. Do not put a scroll area inside a scroll area.
 - Motion only to explain a change. Respect the reduced-motion setting.
 
 ## 3. Review checklist
@@ -79,7 +81,7 @@ Then the WCAG 2.2 AA essentials (https://www.w3.org/TR/WCAG22/):
 2. Capture each state that matters: empty, open, error, saved.
 3. Look at every image yourself. A capture you did not open is not a check.
 4. Show the images to the maintainer with the brief.
-5. For each bug found, add a browser regression test that pins that state.
+5. For each bug found, add a browser regression test that pins that state. When the same check should hold on every screen (a disabled control that looks clickable, a nested scroll area), add it to the project's shared browser-test helpers.
 
 ## 5. Output
 

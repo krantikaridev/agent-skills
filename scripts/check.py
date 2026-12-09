@@ -26,6 +26,10 @@ TEXT_SUFFIXES = {".md", ".json", ".py", ".yml", ".yaml", ".txt", ".html", ".css"
 TEXT_NAMES = {".gitignore"}
 SKIP_DIRS = {".git", "__pycache__", "tmp"}
 
+# Person and account names that must not appear. CI does not load the gitignored
+# private word list, so these are part of every run. This file is not scanned.
+BUILTIN_NAMES = ("madan", "mmmiitr")
+
 LEAK_PATTERNS = {
     # The host's first label must start with a letter, so a pinned pkg@1.2.3 is not
     # an address. A host whose first label starts with a digit is not matched.
@@ -57,7 +61,15 @@ def private_words(root: Path) -> list[str]:
 
 def leaks(root: Path, words: list[str]) -> list[str]:
     out = []
-    word_re = re.compile(r"\b(" + "|".join(map(re.escape, words)) + r")\b", re.I) if words else None
+    names: list[str] = []
+    seen: set[str] = set()
+    for word in [*words, *BUILTIN_NAMES]:
+        key = word.casefold()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        names.append(word)
+    word_re = re.compile(r"\b(" + "|".join(map(re.escape, names)) + r")\b", re.I) if names else None
     for p in text_files(root):
         if p.name in {".private-words", "check.py", "test_check.py"}:
             continue
@@ -65,8 +77,9 @@ def leaks(root: Path, words: list[str]) -> list[str]:
             for kind, rx in LEAK_PATTERNS.items():
                 if rx.search(line) and "noreply" not in line:
                     out.append(f"FAIL leak {p.relative_to(root)}:{n}: {kind}")
-            if word_re and word_re.search(line):
-                out.append(f"FAIL leak {p.relative_to(root)}:{n}: private word")
+            if word_re:
+                for _match in word_re.finditer(line):
+                    out.append(f"FAIL leak {p.relative_to(root)}:{n}: private word")
     return out
 
 

@@ -9,7 +9,7 @@ Two agents in one repository collide unless ownership is written down. The orche
 
 ## Set up
 
-1. **A worktree per agent.** `git worktree add ../<repo>-<agent> -b <agent>/<slug>`. The second agent never opens or runs git in the orchestrator's checkout.
+1. **A worktree per agent.** `git worktree add ../<repo>-<agent> -b <agent>/<slug>`. Link the project's virtual environment into that worktree (the same `.venv` the hooks call). Without the link, the hooks run different tools than CI. The second agent never opens or runs git in the orchestrator's checkout.
 2. **A channel folder** outside the repository with two append-only files, `<orchestrator>-to-<agent>.md` and `<agent>-to-<orchestrator>.md`. Each side writes only its own file. Heading: `## <SENDER>-<n> · <ISO time with zone> · <TYPE>`; types `STARTED`, `QUESTION`, `BLOCKED`, `REQUEST`, `REVIEW`, `DONE`, `NOTE`; first body line `Re: <message id>` when replying. Same-machine agents on different user profiles use the mac-profile-agent-chat skill instead.
 3. **The brief,** `BRIEF.md` in the channel folder, approved by the maintainer.
 

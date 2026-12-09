@@ -8,7 +8,7 @@ This repository is worked on with changing AI harnesses. This file records the c
 |---|---|
 | `AGENTS.md` | Rules, guardrails, development workflow |
 | `VISION.md` | Direction and the accept/resist test |
-| `docs/ROADMAP.md` | Milestone sequence |
+| `docs/ROADMAP.md` | Milestone order. Dates stay on the tracker |
 | <issue tracker> | Status, stories, acceptance criteria, open questions |
 | `docs/CODEMAP.md` | Top-level directories and key files (generated; do not hand-edit) |
 
@@ -27,6 +27,34 @@ Durable knowledge never lives only in a tool's memory or chat history.
 | epic | `<skills dir>/epic/SKILL.md` | - | Plan, approve, delegate, verify |
 
 The main session owns direction, architecture, decomposition and final review.
+
+## Shared skills
+
+These skills stay in [krantikaridev/agent-skills](https://github.com/krantikaridev/agent-skills). This repository does not copy them. Copy one into the project only when it needs project-specific items. The maintainer-review checklist is the usual case: the method is shared, the items are not.
+
+| Skill | Path |
+|---|---|
+| agent-ready-repo | `skills/agent-ready-repo/SKILL.md` |
+| epic | `skills/epic/SKILL.md` |
+| parallel-agent-brief | `skills/parallel-agent-brief/SKILL.md` |
+| provisional-decision | `skills/provisional-decision/SKILL.md` |
+| reduce-codebase-entropy | `skills/reduce-codebase-entropy/SKILL.md` |
+| estimation | `skills/estimation/SKILL.md` |
+| two-reader-writing | `skills/two-reader-writing/SKILL.md` |
+| test-data-provenance | `skills/test-data-provenance/SKILL.md` |
+| in-your-own-words | `skills/in-your-own-words/SKILL.md` |
+| verify-pattern | `skills/verify-pattern/SKILL.md` |
+| ux-review | `skills/ux-review/SKILL.md` |
+| verify-open-source | `skills/verify-open-source/SKILL.md` |
+| maintainer-review | `skills/maintainer-review/SKILL.md` |
+| agent-signin | `skills/agent-signin/SKILL.md` |
+| mac | `skills/mac/SKILL.md` |
+| chrome-testing | `skills/chrome-testing/SKILL.md` |
+| mac-profile-agent-chat | `skills/mac-profile-agent-chat/SKILL.md` |
+| mac-profile-agent-bridge | `skills/mac-profile-agent-bridge/SKILL.md` |
+| stay-in-free-tier-storage-manager | `skills/stay-in-free-tier-storage-manager/SKILL.md` |
+
+Each path is under https://github.com/krantikaridev/agent-skills/blob/main/. Before asking for review, run the project's copy of maintainer-review. Size work with estimation. Screen changes follow ux-review, including a disabled control that looks clickable and a scroll area inside a scroll area.
 
 ## Working modes
 
@@ -57,6 +85,10 @@ bash scripts/protect-main.sh --apply --repo <owner/name>
 
 ## Checks
 
-The required status check is `ci`, from `.github/workflows/ci.yml`. It runs shellcheck, `scripts/generate-codemap.sh` with `--check`, and `scripts/check-client-terms.sh`.
+The required status check is `ci`, from `.github/workflows/ci.yml`. It runs shellcheck on every script under `scripts/`, `scripts/generate-codemap.sh` with `--check`, `scripts/check-client-terms.sh`, `scripts/checks/no-large-files.sh`, `scripts/checks/mac-shared-software.sh` and `scripts/checks/profile-budget.sh`. Off macOS the last two skip.
+
+`scripts/checks/check.sh` is the fast local check. It uses `.venv/bin` ahead of the system path. `scripts/checks/pre-tool.sh` is the pre-tool hook.
+
+A hosted deploy runs only from `main`. After it finishes, run a smoke check on the hosted server itself.
 
 Unpinned network installs are not allowed by default. Pin every `npx` call to an exact version, for example `npx -y pkg@1.2.3`. Pin every GitHub Action to a commit sha.

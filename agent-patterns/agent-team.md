@@ -10,7 +10,7 @@ One orchestrating session, a few role agents, sometimes a second harness. These 
 
 ## Budget
 
-- Estimate every story in agent-hours and tokens, and label size with token ranges, so a plan can be checked against the remaining allowance.
+- Estimate every story with the estimation skill (`skills/estimation/SKILL.md`: size bucket, agent-hours, fresh input, output, cached reads), so a plan can be checked against the remaining allowance.
 - At most two or three agents at once. Each spawn starts cold and re-reads context the orchestrator already has.
 - Past about 80% of the allowance, defer nice-to-haves and finish what is open.
 

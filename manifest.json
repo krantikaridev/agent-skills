@@ -2,10 +2,14 @@
   "skills": [
     "agent-ready-repo",
     "agent-signin",
+    "chrome-testing",
     "epic",
+    "estimation",
     "in-your-own-words",
+    "mac",
     "mac-profile-agent-bridge",
     "mac-profile-agent-chat",
+    "maintainer-review",
     "parallel-agent-brief",
     "provisional-decision",
     "reduce-codebase-entropy",
@@ -42,7 +46,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "288a433699298ac1f3c5aff2fe0c76c9d86084e8f373b6e35daee820743b0f1a"
+      "sha256": "f3c1a8ff3e0daf4bb0efd472f12e1a2421fbd90afbae7694158e1fe85bd4d059"
     },
     {
       "path": "SETUP.md",
@@ -54,7 +58,7 @@
     },
     {
       "path": "agent-patterns/agent-team.md",
-      "sha256": "9069e683f22418d4a17a490c9cb3ac40525eb121d07ddade0b245d53385b509e"
+      "sha256": "e2a7f8022d6931278caea54ad88e881ebca739c77942e9e80fadb38086a21ef5"
     },
     {
       "path": "agent-patterns/hooks.md",
@@ -94,11 +98,11 @@
     },
     {
       "path": "scripts/check.py",
-      "sha256": "adb4bd6657b5eed920e4a9adc11142db287e864ebeeff7b82269c2bd9cdea24b"
+      "sha256": "3fd75f49ee172977c32600c9ede0d9c36565b99ce0ee5c25a74c436241383eb6"
     },
     {
       "path": "skills/agent-ready-repo/SKILL.md",
-      "sha256": "41c5f00353c02ead670b7eab1764084b50b9d51ce9bfd34927533d0051add98e"
+      "sha256": "6afa9f9787d9c1042099393cd77f7b2596040673e544a16212ffb9fb08ab50ca"
     },
     {
       "path": "skills/agent-ready-repo/scripts/materialize-template.sh",
@@ -117,12 +121,16 @@
       "sha256": "87a8c75fd7d6d3b68f0718bd328ce9b1cfcf5a32126ec602f871281e48346ed9"
     },
     {
+      "path": "skills/agent-ready-repo/templates/.github/ISSUE_TEMPLATE/retro.md",
+      "sha256": "8af0679fc33852e215e03b15d3f7934025ca64bd5560402f41c434793502f638"
+    },
+    {
       "path": "skills/agent-ready-repo/templates/.github/ISSUE_TEMPLATE/sub-issue.md",
       "sha256": "693802b30184ece618ac155906d5460b648451b1217437c30349212688566077"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/ISSUE_TYPES.md",
-      "sha256": "d0b1308fc5428c8a9e44c79b47156cf9c03e75ae6a22ead078c8a20980e458f1"
+      "sha256": "239d72ff9871d285bff4f5472405e1350e2749a56439c5ced6a7b5edfdac1759"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/client-terms.txt",
@@ -130,19 +138,19 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/labels.yml",
-      "sha256": "7a5d92f0b6d6bbb958f6796c57bcc6a1ecca32fdb9a304f49850606f703cc45d"
+      "sha256": "5c9e81fa623bc7f8ff8d0680a0bdf3cef6fe3ea77914366d6d39218678744faf"
     },
     {
       "path": "skills/agent-ready-repo/templates/.github/workflows/ci.yml",
-      "sha256": "8de9fdcc10d30aefa54b8e05fb894aa6421aa0848ccf9466638cd15bfab91a8d"
+      "sha256": "62de249a3d09557499b843ceaa4650c4c061e8fe707c49b729bb451431e97d83"
     },
     {
       "path": "skills/agent-ready-repo/templates/.gitignore",
-      "sha256": "374c2bca7bbc06bb6e6ceccd7a22f4b345d93f88d623372e934431e28ab9d927"
+      "sha256": "44487087bfe623ab46bf1693960ff01d1a061fcab2126076bd3f83d1bc9cc9cc"
     },
     {
       "path": "skills/agent-ready-repo/templates/AGENTS.md",
-      "sha256": "0e1b80b34f5f61cb316226c5626dc81d1f6f7130c03044b9f491ee57a7e77a1d"
+      "sha256": "633573039615decf2f7293cdcd9d71f5b6f6617e11a99c22e45cf3f25cccceaf"
     },
     {
       "path": "skills/agent-ready-repo/templates/CLAUDE.md",
@@ -150,35 +158,59 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/README.md",
-      "sha256": "0377566a878d19b1efbf5688a42267ed4255405377d445db198405b355b7e5f7"
+      "sha256": "88051f81769d216f2e35ad115494e0b7f8ff4c5e48b12bf43bea6b1b0d645de0"
     },
     {
       "path": "skills/agent-ready-repo/templates/VISION.md",
-      "sha256": "3b9d6fed66b4288e41ec3652111da0c1f9eed7863e27428fdd77e3cb9cc49225"
+      "sha256": "7070764cda59d1428a656b3e3ecae7c467b60bcd02ce2dda96db748ef4eda79b"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/AGENT_HARNESS.md",
-      "sha256": "b89209f65d191bd9c7de45bfaccd8405fbdfde3ba0aea60514da0921ba6789ae"
+      "sha256": "ee08dbebcb19e77a222dfd6a00a7f436755735c07560af3fe3a8b053238fffac"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/CODEMAP.md",
       "sha256": "7ec671e912732de896870f802ea5b0a92d1c9925b90f29024a6d39f0bd412934"
     },
     {
+      "path": "skills/agent-ready-repo/templates/docs/DRIVE.md",
+      "sha256": "7a4709543d65f3cce0cee86c794845f86bc91c373f5547f15f0ef5d33d246bb3"
+    },
+    {
       "path": "skills/agent-ready-repo/templates/docs/GLOSSARY.md",
       "sha256": "32c967792ea9f1e38cf9f11de2945c5706f882f552685dc09b641779ef0939ac"
     },
     {
+      "path": "skills/agent-ready-repo/templates/docs/NEW-PROJECT-CHECKLIST.md",
+      "sha256": "39d6f32ce50fa9740f21f37a882aa3f90e432816dab1c04cdef93c73a27f697c"
+    },
+    {
       "path": "skills/agent-ready-repo/templates/docs/README.md",
-      "sha256": "96d6fd2074822d8076fb0c97080087ee1823231cab83802b642c78761d3e5621"
+      "sha256": "7db91976c02b62f4da0594efb6a86a2d1a03d36cf40e6fd50dfe4b7060b4ac8b"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/ROADMAP.md",
-      "sha256": "e8a3aae9b820df0b9a9e0dd27dbc5c1b1d0e9a44a4f00aaa7bf61625c0199b04"
+      "sha256": "87cb4bb8759522c9c122838b98f2f15360de5074a9ba4335a9c75d1fc3d51119"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/docs/SKILL-MAP.md",
+      "sha256": "d01a3a26db6b79d8b137467bc8b7cf246d12f471de24ff011fa0615d1cf876df"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/docs/TESTER.md",
+      "sha256": "a109506efe9a2a56c045ad647c940ec6e3954e262694aa70d8dcf11c5bdde9ae"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/docs/prompts/after-first-ingestion.md",
+      "sha256": "c936b286f231e1d1ea4da447ac55cd98485a9de859a212af79396dd26dd117d2"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/review/README.md",
       "sha256": "acd00d2fca5a9411ff5d5441a094619bdb73885e8b7b5c2fb8525a7b45974634"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/bootstrap-new-project.sh",
+      "sha256": "1ca496d7487381a59c426d45081cb109adcd5ec93d54357bd874c8a7a080e3b6"
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/bootstrap-tracker.sh",
@@ -187,6 +219,54 @@
     {
       "path": "skills/agent-ready-repo/templates/scripts/check-client-terms.sh",
       "sha256": "f7c6a9d88030094bc51e9edb6c1510d642dd0aeec1541c432f2b96cb88fdc647"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/check.sh",
+      "sha256": "02ca54cdf7e90bde390f943b46373e8080e2f7e3f46300cdd429a22495c6a9c1"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/heavy-commands.txt",
+      "sha256": "8be4709e124db6e763c56a228bce9e5b013d4b6d0fe1af3c170d5b46e3a5ddcc"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/mac-shared-software.sh",
+      "sha256": "2142136352f0f38d02d3b75e524c2e7e2a65ebd58e15ced685a37658c1df4ec9"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/no-large-files.sh",
+      "sha256": "366f6653d9b950174388d3616eaf449c4b69b2874ce6306a4b10f140e7d6048e"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/pre-tool.sh",
+      "sha256": "83a5b5ba236292f472b9c38ea6a032c85cc284a30ddb187ec10206ac3394939e"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/profile-budget.sh",
+      "sha256": "959fef4f4a6aa2d9f44fc2e304034db8f1731f917f06dd4397f96de79280bf9d"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/protected-paths.txt",
+      "sha256": "c87065b653129d2a4b575ffad787c81a9ea1171b313772392e886cb1c61be73d"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/checks/window.txt",
+      "sha256": "c511262412d359b791a844e197b699095e5bbce61ca9ef2db01115632736ef50"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/drops/drive-drop.sh",
+      "sha256": "d277fecfd16454cf033c2c88b58bd9e87f8dcb99cfd82c2e5000df154d6b064d"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/drops/gmail-drop.sh",
+      "sha256": "807f957eb6c488235107b8478966dfd1280c6c858401503c31a766dec02c7a4a"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/drops/whatsapp-drop.sh",
+      "sha256": "718a1467bc9d183e3e2217fe77dd32244ffb75faad3196aa63cd349133136920"
+    },
+    {
+      "path": "skills/agent-ready-repo/templates/scripts/drops/write-drop.sh",
+      "sha256": "98077587a4f8ce7e8718f5111854659639b6dfb0169104f5aec35129c746e170"
     },
     {
       "path": "skills/agent-ready-repo/templates/scripts/generate-codemap.sh",
@@ -205,24 +285,40 @@
       "sha256": "767dacca23467866cdaeb82d13c3394f96c400954e0dcd33f9709a58e1fb2557"
     },
     {
+      "path": "skills/chrome-testing/SKILL.md",
+      "sha256": "e76a699c3062c542e859f91a2e58d85fdd4e9b62500ae8bb2c48b79e694f9289"
+    },
+    {
       "path": "skills/epic/SKILL.md",
-      "sha256": "37b1b902ebcfb0f8c6d1d056629378c6ade61902720613ba617e9292c41139e3"
+      "sha256": "fc5b8db1db78e209a9e784ff964fe743f8fde674bb36d776ca668e2286fa929a"
+    },
+    {
+      "path": "skills/estimation/SKILL.md",
+      "sha256": "4cea808985d8fed1cc40595d68781c15338e35c4a7dfc5902151573d47cf493e"
     },
     {
       "path": "skills/in-your-own-words/SKILL.md",
       "sha256": "f0af5956ee0eca8178f2c27698545dba7fcd7398b2eccf0fadd0b5ae746059da"
     },
     {
+      "path": "skills/mac/SKILL.md",
+      "sha256": "2815579d355750005b4069fce235db478e1473bf341a0eb0d9b15f36ff735293"
+    },
+    {
       "path": "skills/mac-profile-agent-bridge/SKILL.md",
-      "sha256": "bb992d787339568e23f13c7f5343f7ee78a07120d74175089b88e602f090860e"
+      "sha256": "3b0548d7c34b052e9d0dcb5f363b4f98c3084552dd10341960365b4acf161570"
     },
     {
       "path": "skills/mac-profile-agent-chat/SKILL.md",
       "sha256": "f5d030499b7111cbe3792e1f9950042cb65584649a57fbe7fdc713bc66df8c33"
     },
     {
+      "path": "skills/maintainer-review/SKILL.md",
+      "sha256": "1c8dc8e52892eb341a222aa4c72d004abca66976a2afddd32387b0d0a09d08b1"
+    },
+    {
       "path": "skills/parallel-agent-brief/SKILL.md",
-      "sha256": "293381c49afaed5930dace2ecacfdfeda580b9ae7fdd7e2656e9812723cb7a6a"
+      "sha256": "f7689d6adb2141d819b8a8508412ab72de846b2e47391d09f667173d30c92b8e"
     },
     {
       "path": "skills/provisional-decision/SKILL.md",
@@ -246,7 +342,7 @@
     },
     {
       "path": "skills/ux-review/SKILL.md",
-      "sha256": "e2a12ea66d66b7c5a94922c1677c83430f6a6ee3d817750f53d87bf679631d8a"
+      "sha256": "e033e9feaedb72a059014a1fce6e305a696bbfa51931152d1ff1b175cc72fc7f"
     },
     {
       "path": "skills/verify-open-source/SKILL.md",
@@ -258,11 +354,11 @@
     },
     {
       "path": "tests/test_bootstrap_tracker.py",
-      "sha256": "db685b2407635f273eb51113401d284cf4f34b52da3411ef6456ca7791bd89cf"
+      "sha256": "4aea94b6e792f71a08fa1d09bb644a0fcbc0740948c82cade9ade2e3af102bb8"
     },
     {
       "path": "tests/test_check.py",
-      "sha256": "fb8f298838de19e8d8e34f8f1c244b0bace01f95d493cbb9335ee4364f4b39be"
+      "sha256": "0aa36fa8b8b9fa770673e90fb3055ab1dc7c7b830e904f703a8d126362f563bc"
     },
     {
       "path": "tests/test_generate_codemap.py",
@@ -270,7 +366,15 @@
     },
     {
       "path": "tests/test_materialize_template.py",
-      "sha256": "478f4ba6bb593ab6b26d9126dd66c8cfd71a08cffd815152b54b67586ac60473"
+      "sha256": "5a96f3fef648e3091f543aa5e215ba3f42475eab82f5c181087d54269337fbcf"
+    },
+    {
+      "path": "tests/test_new_project.py",
+      "sha256": "3eee1503661968a643f5b71a3f0279ab7585c730ab07bce4148d7760bba49dc4"
+    },
+    {
+      "path": "tests/test_template_checks.py",
+      "sha256": "b0710b789331aa4c39bb2522714b773590b369e94418279e4a20612b53a6f495"
     },
     {
       "path": "LICENSE",

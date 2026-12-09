@@ -22,7 +22,7 @@
 
 ## Milestones
 
-The sequence and what "done" means are in `docs/ROADMAP.md`. Each milestone has one epic labelled `status:proposed` until `<maintainer>` says yes. Questions that block a milestone are issues on that milestone.
+The order and what each milestone proves are in `docs/ROADMAP.md`. Dates, status and stories are in the issue tracker. Each milestone is one to two weeks and has one epic labelled `status:proposed` until `<maintainer>` says yes. Questions that block a milestone are issues on that milestone.
 
 ## Start a new project
 
@@ -30,9 +30,10 @@ Use this repository as the GitHub template. Then:
 
 1. Protect `main`. The default is `--reviews 0`. Read `.github/BRANCH_PROTECTION.md` before choosing another count. Run `bash scripts/protect-main.sh --repo <owner/name>`, read the printed call, then run it again with `--apply`.
 2. Dry-run the tracker, then apply. The dry-run reads through `gh` (authentication and network) and does not write. `bash scripts/bootstrap-tracker.sh --repo <owner/name> --milestones "M0 Foundation,M1 <Milestone name>" --maintainer <login>`, then the same command with `--apply`.
-3. Fill `VISION.md`. It stays a draft until `<maintainer>` approves it.
-4. Open the first questions on the milestone they block.
-5. Paste the continue-the-plan prompt below to a fresh agent.
+3. Run `bash scripts/bootstrap-new-project.sh --check`, then follow `docs/NEW-PROJECT-CHECKLIST.md` in order. The script pauses for phone verification. It does not support Windows yet.
+4. Fill `VISION.md`. It is the acceptance test. It stays a draft until `<maintainer>` approves it.
+5. Open the first questions on the milestone they block.
+6. Paste the continue-the-plan prompt below to a fresh agent.
 
 ## Continue the plan
 

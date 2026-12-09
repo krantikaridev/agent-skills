@@ -1,0 +1,2 @@
+# Booked window for heavy local jobs. The first non-comment line is "open" or "closed".
+closed

@@ -1,6 +1,6 @@
 # Vision
 
-DRAFT. Do not treat this file as the project's test until `<maintainer>` approves it.
+DRAFT. This file is the acceptance test for every change. Status, stories and dates do not live here. Do not treat it as the project's test until `<maintainer>` approves it.
 
 Draft and stress-test it with the vision process named in the agent-ready-repo skill: https://github.com/kunchenguid/vision. Vendor that process only after reading it, and record the reviewed commit.
 
