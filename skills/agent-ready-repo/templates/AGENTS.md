@@ -21,7 +21,9 @@ A fresh agent can take the next not-started increment and propose a small, testa
 - Size work with the estimation skill: a `size:*` bucket, agent-hours, and fresh input, output and cached-read tokens (https://github.com/krantikaridev/agent-skills/blob/main/skills/estimation/SKILL.md).
 - Email, WhatsApp and Drive drops are `scripts/drops/gmail-drop.sh`, `scripts/drops/whatsapp-drop.sh` and `scripts/drops/drive-drop.sh`. Placeholders live in `config/` and `docs/DRIVE.md`. When `CURRENT_PROFILE` is set, only the profile named on that route may read the channel.
 - Documents live in one Drive folder. The folder ID placeholder is in `docs/DRIVE.md`. Do not commit documents or large binaries. `scripts/checks/no-large-files.sh` rejects a tracked file over 1 MiB.
-- The tester profile in `docs/TESTER.md` reads the hosted demo and files usability issues. It never writes code.
+- The tester profile in `docs/TESTER.md` reads the hosted demo and files usability issues. It never writes code. How it tests is the shared chrome-testing skill (`skills/chrome-testing/SKILL.md` in the agent-skills repository). Do not copy that skill into this project.
+- Chrome, Docker, one Python and Homebrew are installed once for the Mac. The bootstrap checks them and does not install a per-profile copy. Heavy agents such as Harness or Hermes stay off unless `heavy_agents=yes` in `config/profile.conf`.
+- After a profile is created, `scripts/checks/profile-budget.sh` records CPU, RAM, login items and LaunchAgents and exits non-zero when one is over `config/profile-budget.conf`.
 - A new project runs `bash scripts/bootstrap-new-project.sh --check` (writes nothing), then the manual steps in `docs/NEW-PROJECT-CHECKLIST.md`.
 - Keep changes small. Update the docs a change affects in the same pull request. Report exactly which checks ran; never state a check passed unless it was executed.
 

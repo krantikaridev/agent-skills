@@ -25,3 +25,5 @@ jobs:
       - run: bash scripts/generate-codemap.sh --check
       - run: bash scripts/check-client-terms.sh
       - run: bash scripts/checks/no-large-files.sh
+      - run: bash scripts/checks/mac-shared-software.sh
+      - run: bash scripts/checks/profile-budget.sh

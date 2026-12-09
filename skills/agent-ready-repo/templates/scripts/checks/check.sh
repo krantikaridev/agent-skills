@@ -36,5 +36,7 @@ run_array lint ${lint[@]+"${lint[@]}"}
 run_array format ${format[@]+"${format[@]}"}
 
 bash scripts/checks/no-large-files.sh
+bash scripts/checks/mac-shared-software.sh
+bash scripts/checks/profile-budget.sh
 bash scripts/generate-codemap.sh --check
 bash scripts/check-client-terms.sh

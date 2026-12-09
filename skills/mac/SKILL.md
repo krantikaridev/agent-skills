@@ -14,7 +14,8 @@ On a multi-profile Mac, the working profile may not be an admin. Check before an
 1. Run `id -Gn`. If the groups include `admin`, this profile may use `sudo`.
 2. Or run `dscl . -read /Groups/admin GroupMembership` and read which accounts are in the admin group.
 3. If this profile is not an admin, switch with `su <admin-user>`, then run `sudo` as that account. Do not add the working profile to sudoers to get past a missing admin membership.
-4. Never write a password into a skill, a command, a log, a chat or a repository. `su` and `sudo` prompt for it. Do not echo it, and do not pass it on the command line.
+4. Never write a password into a skill, a command, a log, a chat or a repository. Do not echo it, and do not pass it on the command line.
+5. When a command is covered by a sudoers rule, run it with `sudo -n`. If `sudo -n` fails, stop. The sudoers rule is not installed yet. Do not run that command without `-n`, and do not ask for a password.
 
 Example: on Madan's Mac the working profile `madan` is not an admin and is not in sudoers. The admin account is `mmmiitr`. Any instruction that needs admin rights starts with `su mmmiitr`, then `sudo`.
 

@@ -36,7 +36,10 @@ class NewProjectTests(unittest.TestCase):
             "config/gmail-drop.conf",
             "config/gmail-account.conf",
             "config/whatsapp-drop/routes.conf",
-            "config/profile-script.conf",
+            "config/profile.conf",
+            "config/profile-budget.conf",
+            "scripts/checks/mac-shared-software.sh",
+            "scripts/checks/profile-budget.sh",
             "config/new-repo.conf",
             "docs/DRIVE.md",
             "docs/prompts/after-first-ingestion.md",
@@ -71,7 +74,8 @@ class NewProjectTests(unittest.TestCase):
         self.assertIn("--private", result.stdout)
         self.assertIn("routes.conf", result.stdout)
         self.assertIn("after-first-ingestion.md", result.stdout)
-        self.assertIn("su <admin-user>", result.stdout)
+        self.assertIn("sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply <profile-name>", result.stdout)
+        self.assertIn("heavy agents: off", result.stdout)
         self.assertIn("no files written", result.stdout)
         self.assertFalse((self.repo / "input").exists())
         self.assertEqual(before, set(self.repo.rglob("*")))
@@ -153,20 +157,70 @@ class NewProjectTests(unittest.TestCase):
         self.assertEqual(failed.returncode, 1)
         self.assertIn("large file", failed.stderr)
 
-    def test_profile_script_is_not_run_without_admin(self):
-        groups = subprocess.run(["id", "-Gn"], capture_output=True, text=True, check=True).stdout.split()
-        marker = self.repo / "ran.txt"
-        script = self.repo / "make-profile.sh"
-        script.write_text("#!/bin/sh\necho ran > ran.txt\n")
-        script.chmod(0o755)
-        env = {"PROFILE_SCRIPT": str(script), "OS_FAMILY": "mac"}
+    def test_sudo_n_failure_stops_without_a_password_prompt(self):
+        (self.repo / "config" / "profile.conf").write_text("name=new-profile\nheavy_agents=no\n")
+        bindir = self.repo / "bin"
+        bindir.mkdir()
+        sudo = bindir / "sudo"
+        log = self.repo / "sudo.log"
+        sudo.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$SUDO_LOG\"\nexit 1\n")
+        sudo.chmod(0o755)
+        for tool in ("true",):
+            pass
+        for name in ("chrome", "docker", "python3", "brew"):
+            path = bindir / name
+            path.write_text("#!/bin/sh\nexit 0\n")
+            path.chmod(0o755)
+        env = {
+            "OS_FAMILY": "mac",
+            "PATH": str(bindir) + os.pathsep + os.environ["PATH"],
+            "SUDO_LOG": str(log),
+            "CHROME_BIN": str(bindir / "chrome"),
+            "DOCKER_BIN": str(bindir / "docker"),
+            "PYTHON_BIN": str(bindir / "python3"),
+            "BREW_BIN": str(bindir / "brew"),
+            "MAC_SOFTWARE_CHECK": "1",
+        }
         result = run(["bash", "scripts/bootstrap-new-project.sh"], self.repo, env=env)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        if "admin" in groups:
-            self.assertTrue(marker.is_file())
-        else:
-            self.assertFalse(marker.exists())
-            self.assertIn("su <admin-user>", result.stdout)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("sudoers rule", result.stdout)
+        self.assertIn("does not ask for a password", result.stdout)
+        self.assertNotIn("paused: phone verification", result.stdout)
+        self.assertIn("-n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply new-profile", log.read_text())
+
+    def test_budget_check_names_what_is_over(self):
+        under = run(
+            ["bash", "scripts/checks/profile-budget.sh"],
+            self.repo,
+            env={"MEASURE_CPU": "2", "MEASURE_RAM_MB": "1024", "MEASURE_LOGIN_ITEMS": "1", "MEASURE_LAUNCH_AGENTS": "1"},
+        )
+        self.assertEqual(under.returncode, 0, under.stderr)
+        over = run(
+            ["bash", "scripts/checks/profile-budget.sh"],
+            self.repo,
+            env={"MEASURE_CPU": "2", "MEASURE_RAM_MB": "1024", "MEASURE_LOGIN_ITEMS": "1", "MEASURE_LAUNCH_AGENTS": "99"},
+        )
+        self.assertEqual(over.returncode, 1)
+        self.assertIn("over budget: launch_agents 99 > 6", over.stderr)
+
+    def test_shared_software_skips_off_mac_and_reports_missing(self):
+        skipped = run(["bash", "scripts/checks/mac-shared-software.sh"], self.repo, env={"OS_FAMILY": "other"})
+        self.assertEqual(skipped.returncode, 0, skipped.stderr)
+        self.assertIn("skip", skipped.stdout)
+        missing = run(
+            ["bash", "scripts/checks/mac-shared-software.sh"],
+            self.repo,
+            env={
+                "OS_FAMILY": "mac",
+                "CHROME_BIN": "/no/chrome",
+                "DOCKER_BIN": "/no/docker",
+                "PYTHON_BIN": "/no/python",
+                "BREW_BIN": "/no/brew",
+            },
+        )
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn("missing: chrome", missing.stderr)
+        self.assertIn("not per profile", missing.stderr)
 
     def test_repo_create_is_private_and_runs_once(self):
         account = self.repo / "config" / "gmail-account.conf"

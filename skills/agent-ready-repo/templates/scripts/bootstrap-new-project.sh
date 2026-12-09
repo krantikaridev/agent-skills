@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prepare the local parts of a new project. --check prints the plan and writes nothing.
 # Order is Mac profile, mailbox, browser sign-in, Drive pointer, repository, ingestion, then a prompt for the maintainer.
-# Windows is not supported yet. No secrets. Admin work is su <admin-user>, then sudo.
+# Windows is not supported yet. No secrets. Profile creation is sudo -n and never asks for a password.
 set -euo pipefail
 
 usage() {
@@ -67,31 +67,43 @@ if [[ "$os_family" == "windows" ]]; then
 fi
 
 note "step 1: mac profile"
-profile_path=$(read_value config/profile-script.conf path)
-if [[ -n "${PROFILE_SCRIPT:-}" ]]; then
-  profile_path=$PROFILE_SCRIPT
-fi
-admin=0
-groups=" $(id -Gn) "
-if [[ "$groups" == *" admin "* ]]; then
-  admin=1
-fi
-if [[ "$os_family" != "mac" ]]; then
-  note "manual: run step 1 on macOS. This host is ${os_family}."
-  note "admin: on that Mac, if the profile is not an admin, su <admin-user>, then sudo."
-elif placeholder "$profile_path"; then
-  note "manual: set path in config/profile-script.conf to the operator's profile-creation script. It is unset."
-elif [[ "$admin" -eq 0 ]]; then
-  note "admin: this profile is not an admin. su <admin-user>, then sudo ${profile_path}"
-elif [[ "$CHECK" -eq 1 ]]; then
-  note "would run: ${profile_path}"
+note "shared software is installed once for the Mac: Chrome, Docker, one Python, one Homebrew. A new profile does not get its own copy."
+heavy=$(read_value config/profile.conf heavy_agents)
+if [[ "$heavy" == "yes" ]]; then
+  note "heavy agents: opt-in. This profile may run one. The bootstrap does not install Harness or Hermes."
 else
-  if [[ ! -x "$profile_path" ]]; then
-    printf '%s\n' "profile script is not executable: ${profile_path}" >&2
+  note "heavy agents: off. Harness and Hermes stay off for this profile."
+fi
+profile_name=$(read_value config/profile.conf name)
+if placeholder "$profile_name"; then
+  shown_name="<profile-name>"
+else
+  shown_name=$profile_name
+fi
+note "profile: sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply ${shown_name}"
+note "baseline: scripts/checks/profile-budget.sh records CPU, RAM, login items and LaunchAgents, then fails if one is over config/profile-budget.conf."
+if [[ "$os_family" != "mac" ]]; then
+  note "run step 1 on macOS. This host is ${os_family}."
+elif [[ "$CHECK" -eq 1 ]]; then
+  note "would check Mac-wide software, run the profile command, then record the baseline."
+elif placeholder "$profile_name"; then
+  note "stopped: set name in config/profile.conf"
+  exit 1
+else
+  if ! bash scripts/checks/mac-shared-software.sh; then
+    note "stopped: Mac-wide software is missing. Do not install it inside the profile."
     exit 1
   fi
-  "$profile_path"
-  note "ran profile script"
+  if ! sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply "$profile_name"; then
+    note "stopped: sudo -n failed. The sudoers rule for profile creation is not installed yet. This script does not ask for a password."
+    exit 1
+  fi
+  note "ran profile command"
+  bash scripts/checks/profile-budget.sh --record
+  if ! bash scripts/checks/profile-budget.sh; then
+    note "stopped: the new profile is over its resource budget."
+    exit 1
+  fi
 fi
 
 note "step 2: gmail account for the profile"
@@ -112,7 +124,7 @@ if [[ "$CHECK" -eq 0 && "$phone" != "yes" ]]; then
   exit 0
 fi
 
-note "step 3: manual: sign the profile into Chrome. The script does not sign in."
+note "step 3: Chrome is the Mac-wide install from step 1. Testing uses the shared chrome-testing skill. This script does not install Chrome again."
 
 note "step 4: Drive folder. Create the folder by hand. The placeholder ID lives in docs/DRIVE.md."
 if [[ "$CHECK" -eq 0 && ! -f docs/DRIVE.md ]]; then
