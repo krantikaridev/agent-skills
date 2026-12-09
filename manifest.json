@@ -98,7 +98,7 @@
     },
     {
       "path": "scripts/check.py",
-      "sha256": "adb4bd6657b5eed920e4a9adc11142db287e864ebeeff7b82269c2bd9cdea24b"
+      "sha256": "3fd75f49ee172977c32600c9ede0d9c36565b99ce0ee5c25a74c436241383eb6"
     },
     {
       "path": "skills/agent-ready-repo/SKILL.md",
@@ -302,7 +302,7 @@
     },
     {
       "path": "skills/mac/SKILL.md",
-      "sha256": "e17c0f9b257d128d2c4a4524736426ff55933195a66370280920d160f5a0951a"
+      "sha256": "2815579d355750005b4069fce235db478e1473bf341a0eb0d9b15f36ff735293"
     },
     {
       "path": "skills/mac-profile-agent-bridge/SKILL.md",
@@ -358,7 +358,7 @@
     },
     {
       "path": "tests/test_check.py",
-      "sha256": "fb8f298838de19e8d8e34f8f1c244b0bace01f95d493cbb9335ee4364f4b39be"
+      "sha256": "0aa36fa8b8b9fa770673e90fb3055ab1dc7c7b830e904f703a8d126362f563bc"
     },
     {
       "path": "tests/test_generate_codemap.py",

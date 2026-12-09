@@ -48,6 +48,12 @@ class CheckTests(unittest.TestCase):
         root = tree({"a.md": "/Users/Shared/<channel>/ and /Users/<you>/ and user@example.com\n"})
         self.assertEqual(check.leaks(root, []), [])
 
+    def test_builtin_person_and_account_names_fail(self):
+        root = tree({"skills/mac/SKILL.md": "Madan uses the account mmmiitr.\n"})
+        found = check.leaks(root, [])
+        self.assertEqual(len(found), 2)
+        self.assertTrue(all(line.endswith("private word") for line in found))
+
     def test_version_pin_is_not_an_email(self):
         root = tree({"a.md": "npx -y pkg@1.2.3\n"})
         self.assertEqual(check.leaks(root, []), [])

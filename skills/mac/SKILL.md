@@ -17,7 +17,7 @@ On a multi-profile Mac, the working profile may not be an admin. Check before an
 4. Never write a password into a skill, a command, a log, a chat or a repository. Do not echo it, and do not pass it on the command line.
 5. When a command is covered by a sudoers rule, run it with `sudo -n`. If `sudo -n` fails, stop. The sudoers rule is not installed yet. Do not run that command without `-n`, and do not ask for a password.
 
-Example: on Madan's Mac the working profile `madan` is not an admin and is not in sudoers. The admin account is `mmmiitr`. Any instruction that needs admin rights starts with `su mmmiitr`, then `sudo`.
+Example: the working profile `<work-user>` is not an admin and is not in sudoers. The admin account is `<admin-user>`. Any instruction that needs admin rights starts with `su <admin-user>`, then `sudo`.
 
 ## Check
 
