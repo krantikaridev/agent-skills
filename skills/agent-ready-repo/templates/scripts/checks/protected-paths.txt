@@ -1,0 +1,4 @@
+# One path fragment per line. scripts/checks/pre-tool.sh blocks an event that contains it.
+# A line starting with # is a comment. A line starting with < is a placeholder and is ignored.
+# <held-out-folder>
+.env

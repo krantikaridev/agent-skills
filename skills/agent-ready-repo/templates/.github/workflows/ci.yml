@@ -21,6 +21,6 @@ jobs:
           tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/shellcheck-v0.12.0" >> "$GITHUB_PATH"
       - name: shellcheck
-        run: shellcheck scripts/*.sh
+        run: find scripts -type f -name '*.sh' -print0 | xargs -0 shellcheck
       - run: bash scripts/generate-codemap.sh --check
       - run: bash scripts/check-client-terms.sh

@@ -21,7 +21,7 @@ State the outcome in one or two sentences and the acceptance criteria you will h
 
 ## 3. Decompose into stories
 
-For each story: id and title, objective, exact scope and out of scope, files, dependencies, acceptance criteria, tests, size with an estimate (agent-hours and tokens), and the agent:
+For each story: id and title, objective, exact scope and out of scope, files, dependencies, acceptance criteria, tests, and a size from the estimation skill (`skills/estimation/SKILL.md`: bucket, agent-hours, fresh input, output, cached reads). Name the agent:
 - `story-worker` (small model): one file, fully specified, no design choices.
 - `feature-builder` (medium model): multi-file or non-trivial logic following an approved design.
 - main agent: anything needing architectural or product judgment.

@@ -158,6 +158,12 @@ class BootstrapTrackerTests(unittest.TestCase):
             "scripts/generate-codemap.sh",
             "scripts/protect-main.sh",
             "scripts/check-client-terms.sh",
+            "scripts/checks/check.sh",
+            "scripts/checks/pre-tool.sh",
+            "scripts/checks/protected-paths.txt",
+            "scripts/checks/heavy-commands.txt",
+            "scripts/checks/window.txt",
+            ".github/ISSUE_TEMPLATE/retro.md",
         ]
         for rel in expected:
             self.assertTrue((TEMPLATES / rel).is_file(), rel)

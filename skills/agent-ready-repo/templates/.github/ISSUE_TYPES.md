@@ -15,6 +15,6 @@ Enable these issue types on the organization that owns the repository. A user-ow
 
 The portable `needs:*` labels are `needs:maintainer`, `needs:product`, `needs:client` and `needs:domain`. Projects add their own `needs:*` labels the same way.
 
-`size:S`, `size:M`, `size:L` and `size:XL` estimate agent-hours and tokens. See `.github/labels.yml`.
+`size:S`, `size:M`, `size:L` and `size:XL` are agent-hour buckets. See `.github/labels.yml`. Fresh input, output and cached-read tokens are in the estimation skill: https://github.com/krantikaridev/agent-skills/blob/main/skills/estimation/SKILL.md
 
 `decision:provisional` marks a question that was decided in the open while its owner is away. Leave that issue open.

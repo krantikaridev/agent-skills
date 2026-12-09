@@ -22,7 +22,7 @@
 
 ## Milestones
 
-The sequence and what "done" means are in `docs/ROADMAP.md`. Each milestone has one epic labelled `status:proposed` until `<maintainer>` says yes. Questions that block a milestone are issues on that milestone.
+The order and what each milestone proves are in `docs/ROADMAP.md`. Dates, status and stories are in the issue tracker. Each milestone is one to two weeks and has one epic labelled `status:proposed` until `<maintainer>` says yes. Questions that block a milestone are issues on that milestone.
 
 ## Start a new project
 
