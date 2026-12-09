@@ -5,6 +5,7 @@
     "epic",
     "estimation",
     "in-your-own-words",
+    "mac",
     "mac-profile-agent-bridge",
     "mac-profile-agent-chat",
     "maintainer-review",
@@ -44,7 +45,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "2d9e3f3151df2a8b48aaf797330ec74e2cae4123593bb3b2c45e0b3c5b66919c"
+      "sha256": "44e70cb59a6fd0161973e436a4b6ef80995e329877200763e04bedd098e52933"
     },
     {
       "path": "SETUP.md",
@@ -164,7 +165,7 @@
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/AGENT_HARNESS.md",
-      "sha256": "99028821423338e27e240c0962481cdf1fdf928a91c2cfb1ce9d4c96c75ba482"
+      "sha256": "c79cf5ac098cd068116a8de084170f8083b96d236e51267f1226fa088c53816c"
     },
     {
       "path": "skills/agent-ready-repo/templates/docs/CODEMAP.md",
@@ -243,8 +244,12 @@
       "sha256": "f0af5956ee0eca8178f2c27698545dba7fcd7398b2eccf0fadd0b5ae746059da"
     },
     {
+      "path": "skills/mac/SKILL.md",
+      "sha256": "914f796271d595340662cf3eb543dd6f214c39eb17dc3056670e67a7e8928fff"
+    },
+    {
       "path": "skills/mac-profile-agent-bridge/SKILL.md",
-      "sha256": "bb992d787339568e23f13c7f5343f7ee78a07120d74175089b88e602f090860e"
+      "sha256": "3b0548d7c34b052e9d0dcb5f363b4f98c3084552dd10341960365b4acf161570"
     },
     {
       "path": "skills/mac-profile-agent-chat/SKILL.md",

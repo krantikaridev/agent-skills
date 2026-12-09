@@ -48,6 +48,7 @@ These skills stay in [krantikaridev/agent-skills](https://github.com/krantikarid
 | verify-open-source | `skills/verify-open-source/SKILL.md` |
 | maintainer-review | `skills/maintainer-review/SKILL.md` |
 | agent-signin | `skills/agent-signin/SKILL.md` |
+| mac | `skills/mac/SKILL.md` |
 | mac-profile-agent-chat | `skills/mac-profile-agent-chat/SKILL.md` |
 | mac-profile-agent-bridge | `skills/mac-profile-agent-bridge/SKILL.md` |
 | stay-in-free-tier-storage-manager | `skills/stay-in-free-tier-storage-manager/SKILL.md` |

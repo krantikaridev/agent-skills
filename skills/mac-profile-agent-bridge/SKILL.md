@@ -80,7 +80,7 @@ The home agent is usually the source of truth for persona, preferences, and long
 
 Use this bridge plus `mac-profile-agent-chat` to stand up an agent on a new macOS work profile quickly.
 
-1. Create the new macOS user profile and install the agent harness (Claude Code, Hermes, Antigravity, Grok Bot, or other).
+1. Create the new macOS user profile and install the agent harness (Claude Code, Hermes, Antigravity, Grok Bot, or other). Creating the profile needs an admin account: follow `skills/mac/SKILL.md` before any `sudo`.
 2. Follow `mac-profile-agent-chat` to create `/Users/Shared/<channel>/`, the two append-only message files, `COORDINATION.md`, and (if needed) STOP ownership. Confirm the rules with a first NOTE from each side.
 3. Install `mac-profile-agent-chat` and `mac-profile-agent-bridge` in the new agent's skills directory, and keep profile-specific paths in a local copy or config.
 4. The home agent writes the onboarding pack (section (b)) and points to it in a NOTE. The new work agent reads it, confirms, and asks QUESTION items before starting real work.
