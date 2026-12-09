@@ -3,9 +3,9 @@
 ## Start here
 
 1. Read `README.md` for setup, current status and links.
-2. Read `VISION.md` for intent, principles and the accept/resist test. Change it only through <vision process> and the maintainer's approval.
+2. Read `VISION.md`. It is the acceptance test for every change. Change it only through <vision process> and the maintainer's approval.
 3. Read `docs/ROADMAP.md` for the milestone order and what each milestone proves. Status, stories, questions and dates are in <issue tracker>; read them with <command, for example `gh issue list`>.
-4. If you are a new or different harness, read `docs/AGENT_HARNESS.md`.
+4. If you are a new or different harness, read `docs/AGENT_HARNESS.md`. Which shared skills this project uses, and which are copied locally, is `docs/SKILL-MAP.md`.
 
 A fresh agent can take the next not-started increment and propose a small, testable slice without prior chat context. First report the increment and its acceptance criteria. If blocked by a missing decision, state the smallest blocking question; do not ask for decisions already written down.
 
@@ -19,6 +19,10 @@ A fresh agent can take the next not-started increment and propose a small, testa
 - Shared skills live in https://github.com/krantikaridev/agent-skills and are not copied into this repository. Copy a skill only when it needs project-specific items. The maintainer-review checklist is the usual case. The list is in `docs/AGENT_HARNESS.md`. Issues, pull requests and documents follow `skills/two-reader-writing/SKILL.md` (https://github.com/krantikaridev/agent-skills/blob/main/skills/two-reader-writing/SKILL.md).
 - Before asking for review, run the project's maintainer-review checklist. If the project has no checklist yet, build it from the maintainer's past comments first. In the pull request body, name only the items that changed something.
 - Size work with the estimation skill: a `size:*` bucket, agent-hours, and fresh input, output and cached-read tokens (https://github.com/krantikaridev/agent-skills/blob/main/skills/estimation/SKILL.md).
+- Email, WhatsApp and Drive drops are `scripts/drops/gmail-drop.sh`, `scripts/drops/whatsapp-drop.sh` and `scripts/drops/drive-drop.sh`. Placeholders live in `config/` and `docs/DRIVE.md`. When `CURRENT_PROFILE` is set, only the profile named on that route may read the channel.
+- Documents live in one Drive folder. The folder ID placeholder is in `docs/DRIVE.md`. Do not commit documents or large binaries. `scripts/checks/no-large-files.sh` rejects a tracked file over 1 MiB.
+- The tester profile in `docs/TESTER.md` reads the hosted demo and files usability issues. It never writes code.
+- A new project runs `bash scripts/bootstrap-new-project.sh --check` (writes nothing), then the manual steps in `docs/NEW-PROJECT-CHECKLIST.md`.
 - Keep changes small. Update the docs a change affects in the same pull request. Report exactly which checks ran; never state a check passed unless it was executed.
 
 ## Development workflow

@@ -1,0 +1,14 @@
+# Skill map
+
+Shared skills stay in the agent-skills repository. Paths are listed in `docs/AGENT_HARNESS.md`. This file records which ones this project uses, and which are copied locally.
+
+| Skill | Used how | Copied locally | Why |
+|---|---|---|---|
+| agent-ready-repo | From the shared repository | No | The template already came from it |
+| epic | From the shared repository | No | Nothing in it is project-specific |
+| two-reader-writing | From the shared repository | No | Nothing in it is project-specific |
+| estimation | From the shared repository | No | The draft scale is shared. A project's adjusted bands stay on its issues |
+| ux-review | From the shared repository | No | Nothing in it is project-specific |
+| maintainer-review | From the shared repository until the checklist has items | Copy when items exist | The items belong to this project |
+| mac | From the shared repository | No | Admin steps are `su <admin-user>`, then sudo |
+| Every other shared skill | From the shared repository when the task matches | No | Copy one only when it needs project-specific items, and add the row here with the reason |

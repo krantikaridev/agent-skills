@@ -13,3 +13,18 @@ node_modules/
 input/
 .env
 .env.*
+# Documents and large binaries live in the Drive folder named in docs/DRIVE.md.
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.zip
+*.gz
+*.tgz
+*.dmg
+*.iso
+*.mp4
+*.mov

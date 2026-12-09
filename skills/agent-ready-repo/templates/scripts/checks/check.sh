@@ -35,5 +35,6 @@ run_array() {
 run_array lint ${lint[@]+"${lint[@]}"}
 run_array format ${format[@]+"${format[@]}"}
 
+bash scripts/checks/no-large-files.sh
 bash scripts/generate-codemap.sh --check
 bash scripts/check-client-terms.sh
