@@ -2,6 +2,7 @@
   "skills": [
     "agent-ready-repo",
     "agent-signin",
+    "drive-context-ingest",
     "epic",
     "in-your-own-words",
     "mac-profile-agent-bridge",
@@ -205,6 +206,34 @@
       "sha256": "767dacca23467866cdaeb82d13c3394f96c400954e0dcd33f9709a58e1fb2557"
     },
     {
+      "path": "skills/drive-context-ingest/SKILL.md",
+      "sha256": "240380b87019dbdffa6b63fb09035ee13ef3967da9e707a5f1cb62f7dbade693"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/common.sh",
+      "sha256": "ddfe009e2065964750aa408aad335bbf47b404962ace9fab3b606d80ebc2e008"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/drive-archive.sh",
+      "sha256": "c97b1ad09f42727af6451e550e948f248e84c86d05b1375e541e763688ca7be6"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/drive-baseline.sh",
+      "sha256": "694ec1222370cb5c4baca75869d8036e035f960150bc944da5b7630b4a3f8490"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/drive-list.sh",
+      "sha256": "4bdd3cd73621497de85d3caa94321907873956dc6dc9211f7679a679ea26428a"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/drive-pull.sh",
+      "sha256": "a9e1eca8921ec748462c3c4e04083fcee2e257c118d4e5cd2487a7fbe725b9d8"
+    },
+    {
+      "path": "skills/drive-context-ingest/scripts/drive-read.sh",
+      "sha256": "76719f72d9a420a2068398c010a4c3431da194366d93f22eb2caa0595bbf9b0f"
+    },
+    {
       "path": "skills/epic/SKILL.md",
       "sha256": "37b1b902ebcfb0f8c6d1d056629378c6ade61902720613ba617e9292c41139e3"
     },
@@ -263,6 +292,10 @@
     {
       "path": "tests/test_check.py",
       "sha256": "fb8f298838de19e8d8e34f8f1c244b0bace01f95d493cbb9335ee4364f4b39be"
+    },
+    {
+      "path": "tests/test_drive_context_ingest.py",
+      "sha256": "856c34c81c5f241fa185bb2b5aaed8d019f7d0b8ca7ea755e2685f930e130fe2"
     },
     {
       "path": "tests/test_generate_codemap.py",
