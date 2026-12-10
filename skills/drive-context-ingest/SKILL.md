@@ -37,6 +37,7 @@ Worked correctly when: the baseline moved forward, `incoming/` no longer holds t
 - Client content is read only by a local model on the machine that holds the files. No cloud model, no Drive connector or other hosted integration reads or uploads it; the scripts above are the only route.
 - List and read commands are pinned to the one folder in the mapping. They reject absolute paths and `..`.
 - Reports and tickets carry counts, sizes, dates and labels only: no names, numbers, links or text from the material.
+- A client agent (any agent working inside a client repository, including the one that runs ingests on the Drive account) talks only to Omni and reads only that repository and its Drive folder. It gets no internal paths and no names of other agents; anything it needs to know about how its owner works, it asks Omni.
 - Client names stay out of shared repositories, including this one, the mapping file and the ledger.
 - Do not delete material on Drive. The only move this skill makes is `incoming/<date>` to `archive/<date>`.
 

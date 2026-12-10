@@ -207,7 +207,7 @@
     },
     {
       "path": "skills/drive-context-ingest/SKILL.md",
-      "sha256": "240380b87019dbdffa6b63fb09035ee13ef3967da9e707a5f1cb62f7dbade693"
+      "sha256": "7233246186473d1a84173af8664496d2efa5cffc377b461081e613ccbf69ef4f"
     },
     {
       "path": "skills/drive-context-ingest/scripts/common.sh",
