@@ -34,14 +34,6 @@
       "sha256": "13c9263d5157e3455cb6cda79ef8e3cc6427e0bb6c6f9447480a6ca7afcea94a"
     },
     {
-      "path": ".pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
-    },
-    {
-      "path": ".pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
-    },
-    {
       "path": "AGENTS.md",
       "sha256": "35bb4545826cd7abac6cacabc42ad486236641708227883f56ac18b7665d7514"
     },
