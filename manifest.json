@@ -15,7 +15,8 @@
     "two-reader-writing",
     "ux-review",
     "verify-open-source",
-    "verify-pattern"
+    "verify-pattern",
+    "whatsapp-desktop-export"
   ],
   "agents": [
     "domain-advisor",
@@ -286,6 +287,18 @@
       "sha256": "b521e3183b418f2aea16cdf9aafbdb320b0dc6faf05fabecdc0debe665b73aaa"
     },
     {
+      "path": "skills/whatsapp-desktop-export/README.md",
+      "sha256": "f6015c6bd37837eefc59a41f46c706a553bc38b40370e7e887339eb3ff2b95e8"
+    },
+    {
+      "path": "skills/whatsapp-desktop-export/SKILL.md",
+      "sha256": "6b652cc321eeed5f210eb3b705f3f717dd7a46c2fd69edd9e1c3f0ca7e296b5e"
+    },
+    {
+      "path": "skills/whatsapp-desktop-export/scripts/wa_export.py",
+      "sha256": "0e4c6a5cf7495f40b2813ce592af15d7c27cf73303af70c87b1d490662dc2658"
+    },
+    {
       "path": "tests/test_bootstrap_tracker.py",
       "sha256": "db685b2407635f273eb51113401d284cf4f34b52da3411ef6456ca7791bd89cf"
     },
@@ -304,6 +317,10 @@
     {
       "path": "tests/test_materialize_template.py",
       "sha256": "478f4ba6bb593ab6b26d9126dd66c8cfd71a08cffd815152b54b67586ac60473"
+    },
+    {
+      "path": "tests/test_whatsapp_export.py",
+      "sha256": "e46b231fa4363089266f96c37a68a75282b7b75d6745ffc4dcc4750934cae5ac"
     },
     {
       "path": "LICENSE",
