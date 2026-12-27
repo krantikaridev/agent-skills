@@ -10,5 +10,7 @@
 | [Documents](DRIVE.md) | The Drive folder ID. Documents are not in this repository |
 | [Tester](TESTER.md) | The profile that reads the hosted demo and files usability issues |
 | [New project](NEW-PROJECT-CHECKLIST.md) | Scripted steps and the manual steps beside them |
+| [Agent operations](AGENT-OPERATIONS.md) | Names, profiles, hand-offs, credits and review rules for agents working together |
 | [Code map](CODEMAP.md) | Where each top-level directory and key file lives |
 | [Reviews](review/README.md) | Dated design notes |
+| [prodstead-spec skills](../.prodstead-spec/README.md) | The vendored specification skill (v0.2.0), its version pin and licence |

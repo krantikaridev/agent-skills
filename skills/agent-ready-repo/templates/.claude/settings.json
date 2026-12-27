@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/checks/pre-tool.sh\" || exit 2",
+            "timeout": 30,
+            "statusMessage": "Checking repository rules"
+          }
+        ]
+      }
+    ]
+  }
+}

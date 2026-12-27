@@ -44,25 +44,25 @@ class TemplateCheckTests(unittest.TestCase):
         return run(["bash", str(self.pre)], self.repo, stdin=event)
 
     def test_protected_path_blocks_and_a_normal_path_does_not(self):
-        allowed = self.pre_tool('{"path":"README.md"}')
+        allowed = self.pre_tool('{"tool_input":{"path":"README.md"}}')
         self.assertEqual(allowed.returncode, 0, allowed.stderr)
-        placeholder = self.pre_tool('{"path":"<held-out-folder>/secret"}')
+        placeholder = self.pre_tool('{"tool_input":{"path":"<held-out-folder>/secret"}}')
         self.assertEqual(placeholder.returncode, 0, placeholder.stderr)
-        blocked = self.pre_tool('{"path":".env"}')
+        blocked = self.pre_tool('{"tool_input":{"path":".env"}}')
         self.assertEqual(blocked.returncode, 2, blocked.stderr)
         self.assertIn("protected path", blocked.stderr)
 
     def test_heavy_command_follows_the_window(self):
-        untouched = self.pre_tool('{"command":"podman run"}')
+        untouched = self.pre_tool('{"tool_input":{"command":"podman run"}}')
         self.assertEqual(untouched.returncode, 0, untouched.stderr)
         heavy = self.repo / "scripts" / "checks" / "heavy-commands.txt"
         heavy.write_text(heavy.read_text() + "podman\n")
-        closed = self.pre_tool('{"command":"podman run"}')
+        closed = self.pre_tool('{"tool_input":{"command":"podman run"}}')
         self.assertEqual(closed.returncode, 2, closed.stderr)
         self.assertIn("booked window", closed.stderr)
         window = self.repo / "scripts" / "checks" / "window.txt"
-        window.write_text("# booked\nopen\n")
-        opened = self.pre_tool('{"command":"podman run"}')
+        window.write_text("# booked\nopen until 2999-01-01T00:00Z\n")
+        opened = self.pre_tool('{"tool_input":{"command":"podman run"}}')
         self.assertEqual(opened.returncode, 0, opened.stderr)
 
     def test_check_prefers_the_project_virtualenv(self):

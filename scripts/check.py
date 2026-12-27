@@ -121,6 +121,8 @@ def ref_exists(root: Path, src: Path, ref: str) -> bool:
     """True when a backticked path is in this repo, or is a template copied into another one."""
     if "<" in ref:
         return True
+    if "/templates/.prodstead-spec/" in src.as_posix():
+        return True  # vendored third-party text; its paths point into its own upstream repository
     base = src.parent if ref.startswith("templates/") else root
     if (base / ref).exists():
         return True

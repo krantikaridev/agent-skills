@@ -27,3 +27,9 @@ jobs:
       - run: bash scripts/checks/no-large-files.sh
       - run: bash scripts/checks/mac-shared-software.sh
       - run: bash scripts/checks/profile-budget.sh
+      - run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: prodstead-spec check
+        run: npx --yes prodstead-spec@0.2.0 check .

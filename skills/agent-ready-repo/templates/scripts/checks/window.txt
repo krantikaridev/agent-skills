@@ -1,2 +1,3 @@
-# Booked window for heavy local jobs. The first non-comment line is "open" or "closed".
+# Booked window for heavy local jobs. The first non-comment line is "closed", or
+# "open until <UTC time>", for example: open until 2026-01-31T14:30Z
 closed

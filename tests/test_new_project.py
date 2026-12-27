@@ -29,13 +29,9 @@ class NewProjectTests(unittest.TestCase):
         for rel in (
             "scripts/bootstrap-new-project.sh",
             "scripts/drops/write-drop.sh",
-            "scripts/drops/gmail-drop.sh",
-            "scripts/drops/whatsapp-drop.sh",
             "scripts/drops/drive-drop.sh",
             "scripts/checks/no-large-files.sh",
-            "config/gmail-drop.conf",
             "config/gmail-account.conf",
-            "config/whatsapp-drop/routes.conf",
             "config/profile.conf",
             "config/profile-budget.conf",
             "scripts/checks/mac-shared-software.sh",
@@ -72,7 +68,6 @@ class NewProjectTests(unittest.TestCase):
         self.assertIn("Chrome", result.stdout)
         self.assertIn("Drive folder", result.stdout)
         self.assertIn("--private", result.stdout)
-        self.assertIn("routes.conf", result.stdout)
         self.assertIn("after-first-ingestion.md", result.stdout)
         self.assertIn("sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply <profile-name>", result.stdout)
         self.assertIn("heavy agents: off", result.stdout)
@@ -106,43 +101,21 @@ class NewProjectTests(unittest.TestCase):
         self.assertIn("not yet supported", result.stdout)
         self.assertFalse((self.repo / "input").exists())
 
-    def test_drops_are_idempotent_and_honor_the_read_profile(self):
-        gmail = self.repo / "config" / "gmail-drop.conf"
-        gmail.write_text("label=inbox\nchannel=mail\nread_profile=reader\n")
-        routes = self.repo / "config" / "whatsapp-drop" / "routes.conf"
-        routes.write_text("friends | chat | reader\n<whatsapp-group> | <channel> | <profile>\n")
-        blocked = run(["bash", "scripts/drops/gmail-drop.sh"], self.repo, env={"CURRENT_PROFILE": "other"})
-        self.assertEqual(blocked.returncode, 2, blocked.stderr)
-        self.assertIn("may not read", blocked.stderr)
-        self.assertFalse((self.repo / "input").exists())
-        first = run(["bash", "scripts/drops/gmail-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
-        self.assertEqual(first.returncode, 0, first.stderr)
-        second = run(["bash", "scripts/drops/gmail-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
-        self.assertEqual(second.returncode, 0, second.stderr)
-        chat = run(["bash", "scripts/drops/whatsapp-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
-        self.assertEqual(chat.returncode, 0, chat.stderr)
-        drops = list((self.repo / "input").glob("* - mail.md"))
-        self.assertEqual(len(drops), 1)
-        self.assertIn("Read profile: reader", drops[0].read_text())
-        self.assertEqual(len(list((self.repo / "input").glob("* - chat.md"))), 1)
-        ledger = (self.repo / "input" / "processed" / "LEDGER.md").read_text().splitlines()
-        self.assertEqual(sum(1 for line in ledger if "gmail/inbox" in line), 1)
-        self.assertEqual(sum(1 for line in ledger if "whatsapp/friends" in line), 1)
-        again = run(["bash", "scripts/drops/whatsapp-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
-        self.assertEqual(again.returncode, 0, again.stderr)
-        ledger2 = (self.repo / "input" / "processed" / "LEDGER.md").read_text().splitlines()
-        self.assertEqual(sum(1 for line in ledger2 if "whatsapp/friends" in line), 1)
+    def test_drive_drop_is_idempotent_and_honors_the_read_profile(self):
         (self.repo / "docs" / "DRIVE.md").write_text("Folder ID: `folder123`\nRead profile: `reader`\n")
+        blocked = run(["bash", "scripts/drops/drive-drop.sh"], self.repo, env={"CURRENT_PROFILE": "other"})
+        self.assertEqual(blocked.returncode, 2, blocked.stderr)
+        self.assertFalse((self.repo / "input").exists())
         drive = run(["bash", "scripts/drops/drive-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
         self.assertEqual(drive.returncode, 0, drive.stderr)
         self.assertEqual(len(list((self.repo / "input").glob("* - drive.md"))), 1)
         again_drive = run(["bash", "scripts/drops/drive-drop.sh"], self.repo, env={"CURRENT_PROFILE": "reader"})
         self.assertEqual(again_drive.returncode, 0, again_drive.stderr)
-        ledger3 = (self.repo / "input" / "processed" / "LEDGER.md").read_text().splitlines()
-        self.assertEqual(sum(1 for line in ledger3 if "drive/folder123" in line), 1)
+        ledger = (self.repo / "input" / "processed" / "LEDGER.md").read_text().splitlines()
+        self.assertEqual(sum(1 for line in ledger if "drive/folder123" in line), 1)
 
     def test_placeholder_config_writes_nothing(self):
-        result = run(["bash", "scripts/drops/gmail-drop.sh", "--check"], self.repo)
+        result = run(["bash", "scripts/drops/drive-drop.sh", "--check"], self.repo)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("placeholder", result.stdout)
         self.assertFalse((self.repo / "input").exists())
@@ -165,8 +138,9 @@ class NewProjectTests(unittest.TestCase):
         log = self.repo / "sudo.log"
         sudo.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$SUDO_LOG\"\nexit 1\n")
         sudo.chmod(0o755)
-        for tool in ("true",):
-            pass
+        script = bindir / "kaf-new-profiles.sh"
+        script.write_text("#!/bin/sh\nexit 0\n")
+        script.chmod(0o755)
         for name in ("chrome", "docker", "python3", "brew"):
             path = bindir / name
             path.write_text("#!/bin/sh\nexit 0\n")
@@ -175,6 +149,7 @@ class NewProjectTests(unittest.TestCase):
             "OS_FAMILY": "mac",
             "PATH": str(bindir) + os.pathsep + os.environ["PATH"],
             "SUDO_LOG": str(log),
+            "PROFILE_CREATE_SCRIPT": str(script),
             "CHROME_BIN": str(bindir / "chrome"),
             "DOCKER_BIN": str(bindir / "docker"),
             "PYTHON_BIN": str(bindir / "python3"),
@@ -186,7 +161,7 @@ class NewProjectTests(unittest.TestCase):
         self.assertIn("sudoers rule", result.stdout)
         self.assertIn("does not ask for a password", result.stdout)
         self.assertNotIn("paused: phone verification", result.stdout)
-        self.assertIn("-n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply new-profile", log.read_text())
+        self.assertIn(f"-n {script} --apply new-profile", log.read_text())
 
     def test_budget_check_names_what_is_over(self):
         under = run(

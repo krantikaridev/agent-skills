@@ -19,11 +19,11 @@ Durable knowledge never lives only in a tool's memory or chat history.
 | Piece | Location | Model tier | Purpose |
 |---|---|---|---|
 | Project instructions | `<harness file>` | - | Imports `AGENTS.md`, adds harness notes |
-| story-worker | `<agents dir>/story-worker.md` | small | Narrow, fully specified single-file tasks |
-| feature-builder | `<agents dir>/feature-builder.md` | medium | Approved multi-file stories |
-| domain-advisor | `<agents dir>/domain-advisor.md` | large, read-only | Domain language, intent, cited review |
-| heldout-author | `<agents dir>/heldout-author.md` | large | Independent evaluation cases; nobody else reads its folder |
-| research-scout | `<agents dir>/research-scout.md` | large | Scheduled adversarial research and buyer's view |
+| story-worker | `.claude/agents/story-worker.md` | small | Narrow, fully specified single-file tasks |
+| feature-builder | `.claude/agents/feature-builder.md` | medium | Approved multi-file stories |
+| domain-advisor | `.claude/agents/domain-advisor.md` | large, read-only | Domain language, intent, cited review |
+| heldout-author | `.claude/agents/heldout-author.md` | large | Independent evaluation cases; nobody else reads its folder |
+| research-scout | `.claude/agents/research-scout.md` | large | Scheduled adversarial research and buyer's view |
 | epic | `<skills dir>/epic/SKILL.md` | - | Plan, approve, delegate, verify |
 
 The main session owns direction, architecture, decomposition and final review.
@@ -87,7 +87,7 @@ bash scripts/protect-main.sh --apply --repo <owner/name>
 
 The required status check is `ci`, from `.github/workflows/ci.yml`. It runs shellcheck on every script under `scripts/`, `scripts/generate-codemap.sh` with `--check`, `scripts/check-client-terms.sh`, `scripts/checks/no-large-files.sh`, `scripts/checks/mac-shared-software.sh` and `scripts/checks/profile-budget.sh`. Off macOS the last two skip.
 
-`scripts/checks/check.sh` is the fast local check. It uses `.venv/bin` ahead of the system path. `scripts/checks/pre-tool.sh` is the pre-tool hook.
+`scripts/checks/check.sh` is the fast local check. It uses `.venv/bin` ahead of the system path. `scripts/checks/pre-tool.sh` is the pre-tool hook, wired for Claude Code in `.claude/settings.json`.
 
 A hosted deploy runs only from `main`. After it finishes, run a smoke check on the hosted server itself.
 

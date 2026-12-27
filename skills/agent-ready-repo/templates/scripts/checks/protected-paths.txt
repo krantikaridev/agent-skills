@@ -1,4 +1,4 @@
-# One path fragment per line. scripts/checks/pre-tool.sh blocks an event that contains it.
+# One path fragment per line. scripts/checks/pre-tool.sh blocks a tool call whose path or command contains it.
 # A line starting with # is a comment. A line starting with < is a placeholder and is ignored.
 # <held-out-folder>
 .env
