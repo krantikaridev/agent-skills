@@ -12,4 +12,5 @@ Shared skills stay in the agent-skills repository. Paths are listed in `docs/AGE
 | maintainer-review | From the shared repository until the checklist has items | Copy when items exist | The items belong to this project |
 | mac | From the shared repository | No | `sudo -n` for a command covered by sudoers. If it fails, the sudoers rule is not installed yet |
 | chrome-testing | From the shared repository | No | One skill for every profile. This template does not carry a copy |
+| prodstead-spec (specification) | `.prodstead-spec/skills/<skill>/SKILL.md`, vendored from broadvale-public/prodstead-spec v0.2.0 (MIT) | Yes | A third-party skill, not from agent-skills. Vendored at a pinned version so every repository made from this template has it. See `.prodstead-spec/README.md` |
 | Every other shared skill | From the shared repository when the task matches | No | Copy one only when it needs project-specific items, and add the row here with the reason |

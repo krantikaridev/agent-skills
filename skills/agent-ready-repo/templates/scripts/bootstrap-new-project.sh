@@ -75,26 +75,50 @@ else
   note "heavy agents: off. Harness and Hermes stay off for this profile."
 fi
 profile_name=$(read_value config/profile.conf name)
+profile_script=${PROFILE_CREATE_SCRIPT:-/usr/local/libexec/kaf/kaf-new-profiles.sh}
 if placeholder "$profile_name"; then
   shown_name="<profile-name>"
 else
   shown_name=$profile_name
 fi
-note "profile: sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply ${shown_name}"
+note "profile: sudo -n ${profile_script} --apply ${shown_name}"
 note "baseline: scripts/checks/profile-budget.sh records CPU, RAM, login items and LaunchAgents, then fails if one is over config/profile-budget.conf."
+
+valid_profile_name() {
+  local name=$1
+  if [[ "$name" == -* ]]; then
+    note "stopped: profile name must not start with a dash."
+    return 1
+  fi
+  if [[ ! "$name" =~ ^[a-z][a-z0-9-]{1,30}$ ]]; then
+    note "stopped: profile name must match ^[a-z][a-z0-9-]{1,30}$."
+    return 1
+  fi
+}
+
 if [[ "$os_family" != "mac" ]]; then
   note "run step 1 on macOS. This host is ${os_family}."
+elif placeholder "$profile_name"; then
+  if [[ "$CHECK" -eq 1 ]]; then
+    note "would check Mac-wide software, run the profile command, then record the baseline."
+  else
+    note "stopped: set name in config/profile.conf"
+    exit 1
+  fi
+elif ! valid_profile_name "$profile_name"; then
+  exit 1
 elif [[ "$CHECK" -eq 1 ]]; then
   note "would check Mac-wide software, run the profile command, then record the baseline."
-elif placeholder "$profile_name"; then
-  note "stopped: set name in config/profile.conf"
-  exit 1
 else
   if ! bash scripts/checks/mac-shared-software.sh; then
     note "stopped: Mac-wide software is missing. Do not install it inside the profile."
     exit 1
   fi
-  if ! sudo -n /usr/local/libexec/kaf/kaf-new-profiles.sh --apply "$profile_name"; then
+  if [[ ! -e "$profile_script" ]]; then
+    note "stopped: ${profile_script} is missing."
+    exit 1
+  fi
+  if ! sudo -n "$profile_script" --apply "$profile_name"; then
     note "stopped: sudo -n failed. The sudoers rule for profile creation is not installed yet. This script does not ask for a password."
     exit 1
   fi
@@ -152,8 +176,7 @@ else
   note "created repo ${owner}/${repo_name}"
 fi
 
-note "step 6: ingestion hooks for email, WhatsApp and Drive"
-note "template: config/whatsapp-drop/routes.conf"
+note "step 6: ingestion from the Drive folder in docs/DRIVE.md"
 drop_args=()
 if [[ "$CHECK" -eq 1 ]]; then
   drop_args=(--check)
@@ -167,8 +190,6 @@ else
     note "keep ${ledger}"
   fi
 fi
-bash scripts/drops/gmail-drop.sh ${drop_args[@]+"${drop_args[@]}"}
-bash scripts/drops/whatsapp-drop.sh ${drop_args[@]+"${drop_args[@]}"}
 bash scripts/drops/drive-drop.sh ${drop_args[@]+"${drop_args[@]}"}
 
 note "step 7: after the first drop, run the prompt in docs/prompts/after-first-ingestion.md. It drafts VISION.md, docs/ROADMAP.md and the first milestones for the maintainer to approve."

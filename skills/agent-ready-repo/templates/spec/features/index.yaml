@@ -1,0 +1,6 @@
+kind: features
+order:
+  - file: sample.yaml
+    id: sample
+    title: Sample group to replace
+    items: 1

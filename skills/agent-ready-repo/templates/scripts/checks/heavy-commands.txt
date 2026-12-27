@@ -1,3 +1,3 @@
 # Command names that count as heavy local jobs (containers, local models).
-# pre-tool.sh blocks them unless scripts/checks/window.txt has a non-comment line "open".
+# pre-tool.sh blocks them unless scripts/checks/window.txt says "open until <UTC time>".
 # <heavy-command>

@@ -96,5 +96,6 @@ compare login_items "$login" "$(budget_value login_items_max)"
 compare launch_agents "$agents" "$(budget_value launch_agents_max)"
 
 if [[ "$over" -ne 0 ]]; then
+  printf '%s\n' "stopped: the new profile is over its resource budget." >&2
   exit 1
 fi

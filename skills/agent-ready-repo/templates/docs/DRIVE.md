@@ -1,9 +1,7 @@
-# Documents
+# Google Drive
 
-Project documents live in one shared Drive folder, not in this repository.
+This repository is backed by a matching Google Drive folder with the same name (`repos/<repo-name>`), which holds artifacts and research for this project.
 
-Folder ID: `<drive-folder-id>`
-
-Read profile: `<profile-that-may-read>`
-
-Replace the placeholders after the folder exists. `scripts/drops/drive-drop.sh` writes the dated drop from this file. Do not commit the documents. A tracked file over 1 MiB fails `scripts/checks/no-large-files.sh`.
+Folder ID: <drive-folder-id>
+Folder URL: https://drive.google.com/drive/folders/<drive-folder-id>
+Read profile: <drive-read-profile>
