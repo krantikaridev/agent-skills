@@ -2,14 +2,20 @@
   "skills": [
     "agent-ready-repo",
     "agent-signin",
+    "day-and-week-plan",
     "drive-context-ingest",
     "epic",
+    "estimate-vs-actual",
+    "handover",
     "in-your-own-words",
+    "labels-and-tagging",
     "mac-profile-agent-bridge",
     "mac-profile-agent-chat",
     "parallel-agent-brief",
+    "planning-hierarchy",
     "provisional-decision",
     "reduce-codebase-entropy",
+    "retro",
     "stay-in-free-tier-storage-manager",
     "test-data-provenance",
     "two-reader-writing",
@@ -33,6 +39,10 @@
     {
       "path": ".gitignore",
       "sha256": "13c9263d5157e3455cb6cda79ef8e3cc6427e0bb6c6f9447480a6ca7afcea94a"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316"
     },
     {
       "path": "AGENTS.md",
@@ -207,6 +217,10 @@
       "sha256": "767dacca23467866cdaeb82d13c3394f96c400954e0dcd33f9709a58e1fb2557"
     },
     {
+      "path": "skills/day-and-week-plan/SKILL.md",
+      "sha256": "b4021939b58afc11a25d8de508e43970ee1f5b8fffd02d05d4c7d7595bc25128"
+    },
+    {
       "path": "skills/drive-context-ingest/SKILL.md",
       "sha256": "7233246186473d1a84173af8664496d2efa5cffc377b461081e613ccbf69ef4f"
     },
@@ -239,8 +253,24 @@
       "sha256": "37b1b902ebcfb0f8c6d1d056629378c6ade61902720613ba617e9292c41139e3"
     },
     {
+      "path": "skills/estimate-vs-actual/SKILL.md",
+      "sha256": "19c514b12e35439fd258a1023a117ae32dd09ffeef81e91702ade5f2f5360b50"
+    },
+    {
+      "path": "skills/estimate-vs-actual/scripts/calibrate.py",
+      "sha256": "43859f87b6fdb80f242d6aef1541607225a164745f7846ff207a4f6c7b3f2881"
+    },
+    {
+      "path": "skills/handover/SKILL.md",
+      "sha256": "2eef847cd44b41c6c4378fcd81fe8a6f070793dd96beec5405f0988c1565a2eb"
+    },
+    {
       "path": "skills/in-your-own-words/SKILL.md",
       "sha256": "f0af5956ee0eca8178f2c27698545dba7fcd7398b2eccf0fadd0b5ae746059da"
+    },
+    {
+      "path": "skills/labels-and-tagging/SKILL.md",
+      "sha256": "bd9c16de909fd01bff71eaec8389f6ed9be2f388c052d38b6fa910a5f0191119"
     },
     {
       "path": "skills/mac-profile-agent-bridge/SKILL.md",
@@ -255,12 +285,20 @@
       "sha256": "293381c49afaed5930dace2ecacfdfeda580b9ae7fdd7e2656e9812723cb7a6a"
     },
     {
+      "path": "skills/planning-hierarchy/SKILL.md",
+      "sha256": "77a149686ff3b3881fba952f6ba94f708b89ae464e3fb1eff34181685c53804a"
+    },
+    {
       "path": "skills/provisional-decision/SKILL.md",
       "sha256": "d4c0831d590db278cd191f40fc400f5bca7838b9002c01931b1225e7728f6701"
     },
     {
       "path": "skills/reduce-codebase-entropy/SKILL.md",
       "sha256": "6b4be20b1f59baa62fac8e78831682bd9f60e18b9945b579acd150de6f23b32e"
+    },
+    {
+      "path": "skills/retro/SKILL.md",
+      "sha256": "4b4a99841b8e73e7e3b783a647339179f3b1183ba40e5cc4d6a04dd716295939"
     },
     {
       "path": "skills/stay-in-free-tier-storage-manager/SKILL.md",
@@ -301,6 +339,10 @@
     {
       "path": "tests/test_bootstrap_tracker.py",
       "sha256": "db685b2407635f273eb51113401d284cf4f34b52da3411ef6456ca7791bd89cf"
+    },
+    {
+      "path": "tests/test_calibrate.py",
+      "sha256": "13c6a7ff567afb55db62bb2efebe19ab9f78bcc7b3684de93c0ccc85b3a7a355"
     },
     {
       "path": "tests/test_check.py",
