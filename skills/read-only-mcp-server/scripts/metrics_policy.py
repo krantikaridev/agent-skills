@@ -150,7 +150,13 @@ def answer(policy: Policy, user: str | None, tool: str, args: Any) -> dict[str, 
     is returned.
     """
     try:
-        payload = _compute(policy, user, tool, args)
+        try:
+            payload = _compute(policy, user, tool, args)
+        except Refused:
+            raise
+        except Exception:  # noqa: BLE001 - every failure must still be audited
+            # A bug or an odd input must still leave an audit line, and never data or a trace.
+            raise Refused("internal_error", "the server could not answer this call") from None
     except Refused as exc:
         refusal = {"ok": False, "reason": exc.reason, "detail": exc.detail, "hint": exc.hint}
         try:
@@ -206,12 +212,15 @@ def env_user(env: Mapping[str, str] = os.environ) -> UserResolver:
 
 
 def token_user(get_token: Callable[[], Any]) -> UserResolver:
-    """For HTTP: the user is the subject of the verified bearer token on this request, or nobody."""
+    """For HTTP: the user is the subject of the verified bearer token on this request, or nobody.
+
+    Never fall back to the token's client_id: that names the app that asked, not the
+    person, so every user of one app would share one access entry.
+    """
 
     def resolve() -> str | None:
         token = get_token()
-        if token is None:
-            return None
-        return (getattr(token, "subject", None) or getattr(token, "client_id", None) or "").strip() or None
+        subject = getattr(token, "subject", None) if token is not None else None
+        return subject.strip() or None if isinstance(subject, str) else None
 
     return resolve

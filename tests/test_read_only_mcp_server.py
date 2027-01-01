@@ -124,7 +124,7 @@ class UserResolvers(unittest.TestCase):
 
         self.assertIsNone(mp.token_user(lambda: None)())
         self.assertEqual(mp.token_user(lambda: Token("demo-lead", "app"))(), "demo-lead")
-        self.assertEqual(mp.token_user(lambda: Token(None, "app-1"))(), "app-1")
+        self.assertIsNone(mp.token_user(lambda: Token(None, "app-1"))(), "the app id is not a person")
         self.assertIsNone(mp.token_user(lambda: Token("", ""))())
 
 
@@ -158,6 +158,23 @@ class AuditLog(Base):
         self.ask("demo-lead", "list_metrics")
         self.assertEqual(stat.S_IMODE(os.stat(self.policy.audit_path).st_mode), 0o600)
         self.assertEqual(stat.S_IMODE(os.stat(self.policy.audit_path.parent).st_mode), 0o700)
+
+    def test_unexpected_error_is_refused_and_audited(self):
+        def boom():
+            raise RuntimeError("secret path detail")
+
+        self.policy.load_report = boom
+        got = self.ask("demo-lead", "get_metric", {"metric": "issues_closed", "period": "7d"})
+        self.assertEqual(got["reason"], "internal_error")
+        self.assertNotIn("secret path detail", json.dumps(got))
+        self.assertEqual([(a["decision"], a["reason"]) for a in self.audit_lines()], [("refused", "internal_error")])
+
+    def test_http_user_without_subject_is_not_signed_in(self):
+        class Token:
+            subject, client_id = None, "demo-lead"
+
+        user = mp.token_user(lambda: Token())()
+        self.assertEqual(self.ask(user, "list_metrics")["reason"], "not_signed_in")
 
     def test_long_arguments_are_cut(self):
         self.ask("demo-lead", "get_metric", {"metric": "x" * 500, "period": "7d"})

@@ -261,7 +261,7 @@
     },
     {
       "path": "skills/read-only-mcp-server/SKILL.md",
-      "sha256": "6fe4af529340d1343261497f34b0e577d2b9258d1bb18adab36897a5667d228a"
+      "sha256": "82203a1f4e800e0d8db000c95a805850772a5e6064de86205b9b806dfe1b8eb8"
     },
     {
       "path": "skills/read-only-mcp-server/requirements.txt",
@@ -273,7 +273,7 @@
     },
     {
       "path": "skills/read-only-mcp-server/scripts/metrics_policy.py",
-      "sha256": "44c3eaddda22e36563ec65f5d4b812ca1b5891dbf3ee6aa9babcb9f996e62607"
+      "sha256": "ce31f63f97b847fcd16d0639b5f00e25638a812eee84b6fc9d63671deaf59dfd"
     },
     {
       "path": "skills/read-only-mcp-server/scripts/metrics_server.py",
@@ -345,7 +345,7 @@
     },
     {
       "path": "tests/test_read_only_mcp_server.py",
-      "sha256": "840034ad966b075e21e6696afc60d4afa2a4a00fd1ecbab990d5edb5e8a1dcb1"
+      "sha256": "7a6dee9f846537d2d563e99a36b80f3e55fa2769b04aef2801d79da2d39f1d80"
     },
     {
       "path": "tests/test_whatsapp_export.py",
