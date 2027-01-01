@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "note": "Made-up numbers for the demo and tests. Replace with a real aggregate report of the same shape.",
+  "periods": ["7d", "30d"],
+  "metrics": {
+    "issues_closed": {"values": {"7d": 31, "30d": 118}},
+    "pr_time_to_merge_hours": {"values": {"7d": 6.5, "30d": 9.2}},
+    "review_pass_rate": {"values": {"7d": 82.0, "30d": 77.5}}
+  }
+}
