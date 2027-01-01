@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "note": "Who may read which metric. A real deployment takes this from the sign-in provider's groups.",
+  "users": {
+    "demo-lead": ["issues_closed", "pr_time_to_merge_hours", "review_pass_rate"],
+    "demo-viewer": ["issues_closed"]
+  }
+}

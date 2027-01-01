@@ -9,6 +9,7 @@
     "mac-profile-agent-chat",
     "parallel-agent-brief",
     "provisional-decision",
+    "read-only-mcp-server",
     "reduce-codebase-entropy",
     "stay-in-free-tier-storage-manager",
     "test-data-provenance",
@@ -28,7 +29,7 @@
   "files": [
     {
       "path": ".github/workflows/check.yml",
-      "sha256": "ac64195bf48835a3074698592c77ee1d6fa8ff3c6eddd31a4fb58f999b85e7e9"
+      "sha256": "3d53b41f9e4f1e5dbbdc466256310451100098685075bcf3fec728148f0c6161"
     },
     {
       "path": ".gitignore",
@@ -44,7 +45,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "288a433699298ac1f3c5aff2fe0c76c9d86084e8f373b6e35daee820743b0f1a"
+      "sha256": "b3c0cb085434710f71ebe22f31d2a21ee889838dbe291625aa80234543ac5e6d"
     },
     {
       "path": "SETUP.md",
@@ -259,6 +260,30 @@
       "sha256": "d4c0831d590db278cd191f40fc400f5bca7838b9002c01931b1225e7728f6701"
     },
     {
+      "path": "skills/read-only-mcp-server/SKILL.md",
+      "sha256": "82203a1f4e800e0d8db000c95a805850772a5e6064de86205b9b806dfe1b8eb8"
+    },
+    {
+      "path": "skills/read-only-mcp-server/requirements.txt",
+      "sha256": "df45b7e32020f03255540222447695f10d396aab7da6d232d6fb84b7829fff65"
+    },
+    {
+      "path": "skills/read-only-mcp-server/scripts/access.json",
+      "sha256": "a6802921dcb0eb5e9e3e42d24303377e41336209cc6324fb7d417a53c5ba2d1e"
+    },
+    {
+      "path": "skills/read-only-mcp-server/scripts/metrics_policy.py",
+      "sha256": "ce31f63f97b847fcd16d0639b5f00e25638a812eee84b6fc9d63671deaf59dfd"
+    },
+    {
+      "path": "skills/read-only-mcp-server/scripts/metrics_server.py",
+      "sha256": "8b9918ff4cc6fabb654328097810632797d0bd333fce96e201535fae444164fa"
+    },
+    {
+      "path": "skills/read-only-mcp-server/scripts/synthetic_report.json",
+      "sha256": "e4e91ca1d98633cf14810b4fcaf174d1c57dd8b06d20550127a8f261407e3de4"
+    },
+    {
       "path": "skills/reduce-codebase-entropy/SKILL.md",
       "sha256": "6b4be20b1f59baa62fac8e78831682bd9f60e18b9945b579acd150de6f23b32e"
     },
@@ -317,6 +342,10 @@
     {
       "path": "tests/test_materialize_template.py",
       "sha256": "478f4ba6bb593ab6b26d9126dd66c8cfd71a08cffd815152b54b67586ac60473"
+    },
+    {
+      "path": "tests/test_read_only_mcp_server.py",
+      "sha256": "7a6dee9f846537d2d563e99a36b80f3e55fa2769b04aef2801d79da2d39f1d80"
     },
     {
       "path": "tests/test_whatsapp_export.py",
